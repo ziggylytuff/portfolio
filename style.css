@@ -75,6 +75,7 @@ html { scroll-padding-top: 7rem; }
   font-size: 1.25rem;
   letter-spacing: 0.01em;
 }
+.site-name:hover, .site-name:focus { color: var(--amber); }
 .site-name span { display: block; font-weight: 400; font-size: 0.95rem; color: #d7deea; }
 .site-nav ul {
   list-style: none;
