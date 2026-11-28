@@ -214,3 +214,5 @@ h3 { clear: both; }
   .site-header { background: none; color: var(--ink); }
   .site-name { color: var(--ink); }
 }
+
+.figure img { display: block; width: 100%; height: auto; border: 1px solid #d0d5dd; border-radius: 4px; }
