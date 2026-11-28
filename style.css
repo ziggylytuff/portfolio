@@ -340,3 +340,41 @@ h3 { clear: both; }
   .about { grid-template-columns: 1fr; grid-template-areas: "head" "photo" "body"; }
   .portrait { width: 11rem; margin: 0.25rem 0 1rem; }
 }
+
+/* ---------------------------------------------------------------- Dark mode
+   Follows the visitor's system setting. */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy: #e8edf7;      /* headings and strong text */
+    --navy-2: #c9d6ee;    /* lead text */
+    --ink: #e3e7ee;       /* body text */
+    --muted: #a9b4c6;
+    --mist: #19243b;      /* cards, stat boxes, footer, form panel */
+    --line: #33415d;
+    --white: #0f1626;     /* page background */
+    --link: #8fbaff;
+    --header: #0a101d;
+  }
+  /* Header keeps light text on a darker band */
+  .site-header { background: var(--header); color: #ffffff; border-bottom: 1px solid #22314f; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+  .site-name, .site-nav a { color: #ffffff; }
+  .site-name span { color: #b9c4d8; }
+  .site-name:hover, .site-name:focus { color: var(--amber); }
+  html.js .nav-toggle { color: #ffffff; }
+  html.js.menu-open .site-menu { background: var(--header); }
+  .skip-link { color: #14213d; }
+
+  /* Buttons: amber with navy text */
+  .download, .contact-form button { background: var(--amber); color: #14213d; }
+  .download:hover { background: #ffc233; color: #14213d; }
+
+  .form-status.ok { color: #7ed69a; }
+  .form-status.error { color: #ff9b9b; }
+  .figure img { border-color: var(--line); }
+
+  /* Diagrams, charts and badges were drawn for a light background:
+     show them on a light panel so every line and label stays readable */
+  .flow, .chart { background: #f5f7fb; border-radius: 8px; padding: 0.75rem; }
+  .badge { background: #ffffff; border-radius: 6px; padding: 6px; }
+}
