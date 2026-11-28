@@ -72,6 +72,17 @@
     </div>
     <nav class="pager" aria-label="Project pages"><a href="graduate.html">&larr; Graduate work</a><a href="lowdose.html">Explaining low-dose radiation &rarr;</a></nav>
   </main>
+  <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      function pad() {
+        var sticky = getComputedStyle(header).position === "sticky";
+        document.documentElement.style.scrollPaddingTop = sticky ? (header.offsetHeight + 16) + "px" : "";
+      }
+      pad();
+      window.addEventListener("resize", pad);
+    })();
+  </script>
   <footer class="site-footer">
     <div class="footer-inner">
       <p>&copy; 2026 Ignacio Jimenez. Making invisible hazards visible, and understood.</p>

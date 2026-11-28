@@ -66,6 +66,17 @@
       <p>The best way to reach me is through LinkedIn: <a href="https://www.linkedin.com/in/ignacio-jimenez-149768198/">connect with Ignacio Jimenez on LinkedIn</a>.</p>
     </div>
   </main>
+  <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      function pad() {
+        var sticky = getComputedStyle(header).position === "sticky";
+        document.documentElement.style.scrollPaddingTop = sticky ? (header.offsetHeight + 16) + "px" : "";
+      }
+      pad();
+      window.addEventListener("resize", pad);
+    })();
+  </script>
   <footer class="site-footer">
     <div class="footer-inner">
       <p>&copy; 2026 Ignacio Jimenez. Making invisible hazards visible, and understood.</p>
