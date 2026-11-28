@@ -1,0 +1,210 @@
+/* Ignacio Jimenez portfolio: one sans-serif font, navy + amber, 19px base text */
+:root {
+  --navy: #14213d;
+  --navy-2: #22335c;
+  --amber: #f2a900;
+  --ink: #1a1a1a;
+  --muted: #4a5568;
+  --mist: #eef1f6;
+  --line: #c9d1de;
+  --white: #ffffff;
+  --link: #1f4e8c;
+  --max: 70rem;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { color: var(--navy); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--amber);
+  color: var(--navy);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Header and navigation */
+.site-header { background: var(--navy); color: var(--white); }
+.header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.site-name {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+.site-name span { display: block; font-weight: 400; font-size: 0.95rem; color: #d7deea; }
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.site-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 3px solid transparent;
+  display: inline-block;
+}
+.site-nav a:hover { border-bottom-color: #8fa3c7; }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--amber); font-weight: 700; }
+
+/* Layout */
+main { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+.narrow { max-width: 46rem; }
+
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+h1 { font-size: 2.25rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+p { margin: 0 0 1rem; }
+
+.lead { font-size: 1.3rem; color: var(--navy-2); max-width: 46rem; }
+.tagline { font-size: 1.35rem; font-style: italic; color: var(--navy-2); margin-bottom: 1.5rem; }
+.eyebrow { font-size: 1rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+.note {
+  background: var(--mist);
+  border-left: 5px solid var(--navy);
+  padding: 0.9rem 1.1rem;
+  margin: 1.25rem 0;
+  max-width: 46rem;
+}
+
+/* Hero */
+.hero { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+
+/* Stat callouts */
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+.stats li {
+  background: var(--mist);
+  border-top: 5px solid var(--amber);
+  padding: 1rem 1.1rem;
+}
+.stats .num { display: block; font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.stats .label { display: block; font-size: 1rem; color: var(--ink); margin-top: 0.3rem; }
+
+/* Cards */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--white);
+}
+.card h2, .card h3 { margin-top: 0; font-size: 1.25rem; }
+.card p { font-size: 1.05rem; }
+.card .tag { font-size: 0.95rem; font-weight: 700; color: var(--muted); margin-bottom: 0.4rem; }
+
+/* Project pages */
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0.25rem 0 1.25rem;
+}
+.figure { margin: 1.5rem 0 2rem; }
+.figure figcaption { font-size: 1rem; color: var(--muted); margin-top: 0.5rem; max-width: 46rem; }
+.skills-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skills-tags li {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.85rem;
+  font-size: 1rem;
+}
+.reflection h3 { margin-top: 1.25rem; }
+.content { max-width: 46rem; }
+
+.download {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--white);
+  padding: 0.65rem 1.1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0.25rem 0.5rem 0.5rem 0;
+}
+.download:hover { background: var(--navy-2); color: var(--white); }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.05rem;
+}
+
+/* Footer */
+.site-footer { background: var(--mist); border-top: 1px solid var(--line); }
+.footer-inner { max-width: var(--max); margin: 0 auto; padding: 1.5rem 1.25rem; font-size: 1rem; color: var(--muted); }
+.footer-inner p { margin: 0.25rem 0; }
+
+@media (max-width: 40rem) {
+  body { font-size: 1.125rem; }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.45rem; }
+  main { padding-top: 1.75rem; }
+}
+
+@media print {
+  .site-nav, .skip-link, .pager { display: none; }
+  .site-header { background: none; color: var(--ink); }
+  .site-name { color: var(--ink); }
+}
