@@ -324,3 +324,19 @@ h3 { clear: both; }
 }
 
 .chart { display: block; width: 100%; max-width: 32rem; height: auto; }
+
+/* About me with portrait */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) 15rem;
+  grid-template-areas: "head photo" "body photo";
+  column-gap: 3rem;
+  align-items: start;
+}
+.about > h2 { grid-area: head; }
+.about-body { grid-area: body; }
+.portrait { grid-area: photo; width: 100%; height: auto; border-radius: 8px; margin-top: 2.6rem; box-shadow: 0 2px 8px rgba(20, 33, 61, 0.18); }
+@media (max-width: 48rem) {
+  .about { grid-template-columns: 1fr; grid-template-areas: "head" "photo" "body"; }
+  .portrait { width: 11rem; margin: 0.25rem 0 1rem; }
+}
