@@ -18,6 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible, and understood.">
   <meta name="twitter:card" content="summary_large_image">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,6 +43,9 @@
         </ul>
       </nav>
       </div>
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
     </div>
   </header>
   <main id="main">
@@ -139,6 +143,21 @@
       header.addEventListener("focusout", function (e) {
         if (root.classList.contains("menu-open") && e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false, false);
       });
+      var themeBtn = header.querySelector(".theme-toggle");
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function isDark() {
+        var t = root.getAttribute("data-theme");
+        return t ? t === "dark" : !!(mq && mq.matches);
+      }
+      function syncTheme() { themeBtn.setAttribute("aria-pressed", isDark() ? "true" : "false"); }
+      themeBtn.addEventListener("click", function () {
+        var next = isDark() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncTheme();
+      });
+      if (mq && mq.addEventListener) mq.addEventListener("change", syncTheme);
+      syncTheme();
       pad();
       window.addEventListener("resize", pad);
     })();
