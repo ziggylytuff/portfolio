@@ -11,6 +11,10 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="header-inner">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+      </button>
+      <div class="site-menu" id="site-menu">
       <a class="site-name" href="index.html">Ignacio Jimenez<span>Health physics and safety leadership</span></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
@@ -23,6 +27,7 @@
         <li><a href="resume.html">Resume</a></li>
         </ul>
       </nav>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -59,11 +64,33 @@
   </main>
   <script>
     (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
       var header = document.querySelector(".site-header");
+      var toggle = header.querySelector(".nav-toggle");
+      function railMode() { return getComputedStyle(toggle).display !== "none"; }
+      function setOpen(open, returnFocus) {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        root.classList.toggle("menu-open", open);
+        if (!open && returnFocus) toggle.focus();
+      }
       function pad() {
         var sticky = getComputedStyle(header).position === "sticky";
-        document.documentElement.style.scrollPaddingTop = sticky ? (header.offsetHeight + 16) + "px" : "";
+        root.style.scrollPaddingTop = sticky ? (header.offsetHeight + 16) + "px" : "";
+        if (!railMode()) setOpen(false, false);
       }
+      toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true", false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && root.classList.contains("menu-open")) setOpen(false, true);
+      });
+      document.addEventListener("click", function (e) {
+        if (root.classList.contains("menu-open") && !header.contains(e.target)) setOpen(false, false);
+      });
+      header.addEventListener("focusout", function (e) {
+        if (root.classList.contains("menu-open") && e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false, false);
+      });
       pad();
       window.addEventListener("resize", pad);
     })();

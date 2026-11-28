@@ -226,9 +226,59 @@ h3 { clear: both; }
   .site-nav ul { gap: 0 0.9rem; }
   .site-nav a { font-size: 0.95rem; padding: 0.25rem 0; }
 }
-/* Phones held sideways: too little height for a fixed header */
+/* Menu button: only used on phones held sideways */
+.nav-toggle { display: none; }
+.site-menu { display: contents; }
+
+/* Phones held sideways: too little height for a top header.
+   Without JavaScript the header simply scrolls away. */
 @media (max-height: 30rem) {
   .site-header { position: static; }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  html.js body { padding-left: 4.25rem; }
+  html.js .site-header {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 4.25rem;
+    box-shadow: 2px 0 6px rgba(20, 33, 61, 0.25);
+  }
+  html.js .header-inner { display: block; padding: 0.5rem 0.4rem; height: 100%; box-sizing: border-box; }
+  html.js .nav-toggle {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem;
+    width: 3.45rem; min-height: 3.45rem;
+    background: transparent; color: var(--white);
+    border: 2px solid #8fa3c7; border-radius: 6px;
+    font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; padding: 0.35rem 0;
+  }
+  html.js .nav-toggle:hover { border-color: var(--amber); }
+  html.js .nav-toggle:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after {
+    display: block; width: 1.4rem; height: 2px; background: currentColor; border-radius: 1px; position: relative;
+  }
+  .nav-toggle-icon::before, .nav-toggle-icon::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle-icon::before { top: -6px; }
+  .nav-toggle-icon::after { top: 6px; }
+  html.js.menu-open .nav-toggle-icon { background: transparent; }
+  html.js.menu-open .nav-toggle-icon::before { top: 0; transform: rotate(45deg); }
+  html.js.menu-open .nav-toggle-icon::after { top: 0; transform: rotate(-45deg); }
+
+  html.js .site-menu { display: none; }
+  html.js.menu-open .site-menu {
+    display: block;
+    position: fixed; top: 0; bottom: 0; left: 4.25rem;
+    width: 17rem; max-width: calc(100vw - 4.25rem);
+    overflow-y: auto;
+    background: var(--navy);
+    padding: 0.9rem 1.25rem;
+    box-sizing: border-box;
+    box-shadow: 4px 0 10px rgba(20, 33, 61, 0.35);
+  }
+  html.js.menu-open .site-name { display: block; margin-bottom: 0.5rem; }
+  html.js.menu-open .site-name span { display: none; }
+  html.js .site-nav ul { flex-direction: column; gap: 0; }
+  html.js .site-nav a { padding: 0.45rem 0; font-size: 1rem; }
+  html.js .skip-link:focus { left: 5rem; }
 }
 
 @media print {
