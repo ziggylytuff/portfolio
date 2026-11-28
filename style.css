@@ -191,6 +191,11 @@ p { margin: 0 0 1rem; }
   font-size: 1.05rem;
 }
 
+/* Credential badges */
+.badge { float: right; width: 120px; height: auto; margin: 0 0 1rem 1.5rem; }
+@media (max-width: 40rem) { .badge { float: none; display: block; margin: 0.5rem 0 1rem; } }
+h3 { clear: both; }
+
 /* Footer */
 .site-footer { background: var(--mist); border-top: 1px solid var(--line); }
 .footer-inner { max-width: var(--max); margin: 0 auto; padding: 1.5rem 1.25rem; font-size: 1rem; color: var(--muted); }
