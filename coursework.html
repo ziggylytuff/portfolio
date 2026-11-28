@@ -55,8 +55,42 @@
       <p>High-purity germanium (HPGe) detectors can identify individual radioactive materials in a mixed sample by the energy of the gamma rays they emit. Before they can measure anything, they must be calibrated.</p>
       <p>I calibrated an HPGe detector for energy, resolution and efficiency using seven certified check sources, then used it to identify the radionuclides in a sealed source container, a rock sample, a 24-hour background count and an unlabeled source. Resolution improved from about 1.2% at low energy to 0.15–0.23% at high energy, as expected. Six of the 15 calibration peaks could not be resolved because the sources had decayed over 14.5 years, which showed in practice how calibration depends on the condition of the sources behind it.</p>
       <figure class="figure">
-        <img src="files/images/hpge-resolution.png" width="895" height="552" loading="lazy" alt="Line graph titled Detector energy resolution versus photopeak energy. Resolution falls steeply from about 1.2 percent at 81 keV to about 0.4 percent near 300 keV, then levels off between 0.15 and 0.23 percent from about 660 to 1330 keV.">
-        <figcaption>Figure 1 from the report: the detector sharpens as gamma-ray energy rises, the pattern expected for a working HPGe detector.</figcaption>
+        <svg class="chart" viewBox="0 0 600 430" role="img" aria-labelledby="res-title res-desc">
+          <title id="res-title">Detector energy resolution versus photopeak energy</title>
+          <desc id="res-desc">Line graph of the nine resolved calibration peaks, measured energy against resolution: 85.3 keV, 1.196 percent; 281.1 keV, 0.413 percent; 308 keV, 0.458 percent; 360.7 keV, 0.391 percent; 387.1 keV, 0.382 percent; 666.7 keV, 0.231 percent; 1173.2 keV, 0.153 percent; 1274.8 keV, 0.166 percent; 1332.5 keV, 0.161 percent. Resolution falls steeply below about 300 keV, then levels off between 0.15 and 0.23 percent above 650 keV.</desc>
+          <text x="329" y="28" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#14213d">Energy resolution vs. photopeak energy</text>
+          <g stroke="#d5dbe5" stroke-width="1">
+            <line x1="149.7" y1="52" x2="149.7" y2="352"/>
+            <line x1="221.4" y1="52" x2="221.4" y2="352"/>
+            <line x1="293.1" y1="52" x2="293.1" y2="352"/>
+            <line x1="364.9" y1="52" x2="364.9" y2="352"/>
+            <line x1="436.6" y1="52" x2="436.6" y2="352"/>
+            <line x1="508.3" y1="52" x2="508.3" y2="352"/>
+            <line x1="580.0" y1="52" x2="580.0" y2="352"/>
+            <line x1="78" y1="305.8" x2="580" y2="305.8"/>
+            <line x1="78" y1="259.7" x2="580" y2="259.7"/>
+            <line x1="78" y1="213.5" x2="580" y2="213.5"/>
+            <line x1="78" y1="167.4" x2="580" y2="167.4"/>
+            <line x1="78" y1="121.2" x2="580" y2="121.2"/>
+            <line x1="78" y1="75.1" x2="580" y2="75.1"/>
+          </g>
+          <path d="M78 52V352H580" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <g font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" fill="#1a1a1a">
+            <text x="78.0" y="376" text-anchor="middle">0</text>
+            <text x="221.4" y="376" text-anchor="middle">400</text>
+            <text x="364.9" y="376" text-anchor="middle">800</text>
+            <text x="508.3" y="376" text-anchor="middle">1200</text>
+            <text x="68" y="358.0" text-anchor="end">0.0</text>
+            <text x="68" y="265.7" text-anchor="end">0.4</text>
+            <text x="68" y="173.4" text-anchor="end">0.8</text>
+            <text x="68" y="81.1" text-anchor="end">1.2</text>
+            <text x="329" y="408" text-anchor="middle">Measured photopeak energy (keV)</text>
+            <text x="20" y="202" text-anchor="middle" transform="rotate(-90 20 202)">Resolution (%)</text>
+          </g>
+          <polyline points="108.6,76.0 178.8,256.7 188.4,246.3 207.3,261.8 216.8,263.8 317.1,298.7 498.7,316.7 535.1,313.7 555.8,314.8" fill="none" stroke="#1f4e8c" stroke-width="2.5" stroke-linejoin="round"/>
+          <g fill="#1f4e8c"><circle cx="108.6" cy="76.0" r="5.5"/><circle cx="178.8" cy="256.7" r="5.5"/><circle cx="188.4" cy="246.3" r="5.5"/><circle cx="207.3" cy="261.8" r="5.5"/><circle cx="216.8" cy="263.8" r="5.5"/><circle cx="317.1" cy="298.7" r="5.5"/><circle cx="498.7" cy="316.7" r="5.5"/><circle cx="535.1" cy="313.7" r="5.5"/><circle cx="555.8" cy="314.8" r="5.5"/></g>
+        </svg>
+        <figcaption>Redrawn from Table 1 of the report (Figure 1 there): the detector sharpens as gamma-ray energy rises, the pattern expected for a working HPGe detector.</figcaption>
       </figure>
       <p><a class="download" href="files/hpge-detector-calibration-report.pdf" target="_blank" rel="noopener">Read the HPGe lab report (PDF, 14 pages, opens in a new tab)</a></p>
 

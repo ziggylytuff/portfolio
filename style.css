@@ -322,3 +322,5 @@ h3 { clear: both; }
   .flow-wide { display: block; }
   .flow-tall { display: none; }
 }
+
+.chart { display: block; width: 100%; max-width: 32rem; height: auto; }
