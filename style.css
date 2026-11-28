@@ -309,3 +309,15 @@ h3 { clear: both; }
   .site-nav ul { gap: 0 0.7rem; }
   .site-nav a { font-size: 0.9rem; }
 }
+
+/* Flowcharts: wide version on larger screens, tall version on narrow ones */
+.flow { display: block; width: 100%; height: auto; }
+.flow-tall { display: none; max-width: 24rem; }
+@media (max-width: 52rem) {
+  .flow-wide { display: none; }
+  .flow-tall { display: block; }
+}
+@media print {
+  .flow-wide { display: block; }
+  .flow-tall { display: none; }
+}
