@@ -216,3 +216,16 @@ h3 { clear: both; }
 }
 
 .figure img { display: block; width: 100%; height: auto; border: 1px solid #d0d5dd; border-radius: 4px; }
+
+/* Contact */
+.contact { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+@media (max-width: 48rem) { .contact-grid { grid-template-columns: 1fr; gap: 1rem; } }
+.contact-lead { font-size: 1.25rem; font-weight: 600; color: var(--navy); }
+.contact-form { background: var(--mist); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.5rem 1.5rem; }
+.contact-form label { display: block; font-weight: 600; margin: 0.9rem 0 0.3rem; }
+.contact-form input, .contact-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--white); color: var(--ink); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+.contact-form button { border: 0; font: inherit; font-weight: 600; cursor: pointer; margin-top: 1.1rem; }
+.form-note { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }

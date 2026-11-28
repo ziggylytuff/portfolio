@@ -61,9 +61,32 @@
         <li class="card">
           <p class="tag">Background</p>
           <h3><a href="resume.html">Resume and contact</a></h3>
-          <p>Experience, education and certifications at a glance. You can also <a href="https://www.linkedin.com/in/ignacio-jimenez-149768198/">connect with me on LinkedIn</a>.</p>
+          <p>Experience, education and certifications at a glance, or <a href="#contact">get in touch</a>.</p>
         </li>
       </ul>
+    </section>
+
+    <section aria-labelledby="contact" class="contact">
+      <h2 id="contact">Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-lead">Have a radiation or laser safety program, a regulatory challenge or a role worth talking through?</p>
+          <p>I’m glad to hear from people building safety programs, hiring for health physics and safety leadership, or working on risk communication. Send a message with the form, or connect with me on LinkedIn.</p>
+          <p><a class="download" href="https://www.linkedin.com/in/ignacio-jimenez-149768198/" target="_blank" rel="noopener">Connect on LinkedIn (opens in a new tab)</a></p>
+          <p><a href="resume.html">View my resume</a></p>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/xnpdybzg" method="POST">
+          <p class="form-note">All fields are required.</p>
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="6" required></textarea>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button type="submit" class="download">Send message</button>
+        </form>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
