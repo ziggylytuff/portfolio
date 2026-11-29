@@ -468,3 +468,15 @@ html { overflow-x: clip; }
   .hero-band h1 { font-size: 2.2rem; }
 }
 @media print { .hero-band { background: none; margin: 0; padding: 0; } .hero-band h1, .hero-band .tagline { color: #14213d; text-shadow: none; } .hero-band .eyebrow { color: #4a5568; } }
+
+/* Homepage card icons (decorative) */
+.card-icon { display: block; width: 48px; height: 48px; margin-bottom: 0.75rem; }
+/* Gold accent above homepage section headings */
+section.accent { margin-top: 2.75rem; }
+section.accent > h2::before { content: ""; display: block; width: 56px; height: 4px; background: var(--amber); border-radius: 2px; margin-bottom: 0.8rem; }
+.contact.accent { border-top: 0; padding-top: 0; }
+.hero { border-bottom: 0; }
+/* Icon in the card's top-right corner */
+.card { position: relative; }
+.card .card-icon { position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; }
+.card:has(.card-icon) .tag, .card:has(.card-icon) h3 { padding-right: 3.75rem; }
