@@ -485,3 +485,15 @@ section.accent > h2::before { content: ""; display: block; width: 56px; height: 
 .card { position: relative; }
 .card .card-icon { position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; }
 .card:has(.card-icon) .tag, .card:has(.card-icon) h3 { padding-right: 3.75rem; }
+
+/* Theme button drawn as an atom: the button's ring is the orbit, a small dot on it is the electron,
+   and the half-filled circle inside is the nucleus (light/dark) */
+html.js .theme-toggle { position: relative; }
+html.js .theme-toggle::after {
+  content: ""; position: absolute; top: -4px; left: 50%;
+  width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: #8fa3c7; box-shadow: 0 0 0 2px var(--navy-bg, #14213d);
+}
+html.js .theme-toggle:hover::after, html.js .theme-toggle[aria-pressed="true"]::after { background: var(--amber); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .theme-toggle::after { box-shadow: 0 0 0 2px #0a101d; } }
+html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0a101d; }
