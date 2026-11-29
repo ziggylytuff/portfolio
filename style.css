@@ -452,19 +452,24 @@ html { overflow-x: clip; }
   margin: -2.5rem calc(50% - 50vw) 2rem;
   padding: 5rem 0 4.5rem;
   background:
-    linear-gradient(90deg, rgba(20, 33, 61, 0.9) 0%, rgba(20, 33, 61, 0.72) 45%, rgba(20, 33, 61, 0.3) 100%),
+    linear-gradient(90deg, rgba(20, 33, 61, 0.75) 0%, rgba(20, 33, 61, 0.5) 40%, rgba(20, 33, 61, 0) 65%),
     url("files/images/hero-1200.jpg") center 45% / cover no-repeat;
   background:
-    linear-gradient(90deg, rgba(20, 33, 61, 0.9) 0%, rgba(20, 33, 61, 0.72) 45%, rgba(20, 33, 61, 0.3) 100%),
+    linear-gradient(90deg, rgba(20, 33, 61, 0.75) 0%, rgba(20, 33, 61, 0.5) 40%, rgba(20, 33, 61, 0) 65%),
     image-set(url("files/images/hero-1200.jpg") 1x, url("files/images/hero-2400.jpg") 2x) center 45% / cover no-repeat;
 }
 .hero-band-inner { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; }
-.hero-band .eyebrow { color: #d7deea; }
+.hero-band .eyebrow { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 .hero-band h1 { color: #ffffff; font-size: 2.75rem; }
 .hero-band .tagline { color: #ffffff; margin-bottom: 0; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 .hero-band .tagline::after { content: ""; display: block; width: 90px; height: 5px; background: var(--amber); border-radius: 3px; margin-top: 1.1rem; }
 @media (max-width: 40rem) {
-  .hero-band { margin-top: -1.75rem; padding: 3rem 0 2.75rem; background-position: 70% 45%; }
+  .hero-band {
+    margin-top: -1.75rem; padding: 3rem 0 2.75rem;
+    background:
+      linear-gradient(rgba(20, 33, 61, 0.55), rgba(20, 33, 61, 0.55)),
+      image-set(url("files/images/hero-1200.jpg") 1x, url("files/images/hero-2400.jpg") 2x) 70% 45% / cover no-repeat;
+  }
   .hero-band h1 { font-size: 2.2rem; }
 }
 @media print { .hero-band { background: none; margin: 0; padding: 0; } .hero-band h1, .hero-band .tagline { color: #14213d; text-shadow: none; } .hero-band .eyebrow { color: #4a5568; } }
