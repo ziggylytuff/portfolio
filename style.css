@@ -435,3 +435,13 @@ html.js .theme-toggle:focus-visible { outline: 3px solid var(--amber); outline-o
 @media (max-width: 69.5rem) { .site-nav ul { column-gap: 0.9rem; } }
 @media (max-width: 24rem) { .site-nav ul { column-gap: 0.7rem; } }
 html.js .theme-toggle[aria-pressed="true"] { border-color: var(--amber); }
+
+/* Outside-resource button: gold, so it reads as different from the portfolio's own documents */
+.download.external { background: var(--amber); color: #14213d; border: 2px solid var(--amber); }
+.download.external:hover, .download.external:focus { background: #ffc233; border-color: #ffc233; color: #14213d; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .download.external { background: transparent; color: var(--amber); }
+  html:not([data-theme="light"]) .download.external:hover { background: rgba(242, 169, 0, 0.15); color: #ffc233; }
+}
+html[data-theme="dark"] .download.external { background: transparent; color: var(--amber); }
+html[data-theme="dark"] .download.external:hover { background: rgba(242, 169, 0, 0.15); color: #ffc233; }
