@@ -484,7 +484,7 @@ section.accent > h2::before { content: ""; display: block; width: 56px; height: 
 /* Icon in the card's top-right corner */
 .card { position: relative; }
 .card .card-icon { position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; }
-.card:has(.card-icon) .tag, .card:has(.card-icon) h3 { padding-right: 3.75rem; }
+.card:has(.card-icon) .tag, .card:has(.card-icon) h2, .card:has(.card-icon) h3 { padding-right: 3.75rem; }
 
 /* Theme button drawn as an atom: the button's ring is the orbit, a small dot on it is the electron,
    and the half-filled circle inside is the nucleus (light/dark) */
