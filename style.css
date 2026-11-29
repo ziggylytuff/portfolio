@@ -497,3 +497,7 @@ html.js .theme-toggle::after {
 html.js .theme-toggle:hover::after, html.js .theme-toggle[aria-pressed="true"]::after { background: var(--amber); }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .theme-toggle::after { box-shadow: 0 0 0 2px #0a101d; } }
 html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0a101d; }
+/* Icon cards: equal height within each list (all sizes) */
+.cards:has(.card-icon) { grid-auto-rows: 1fr; }
+/* ...and the same minimum height on the Home, Professional and Graduate pages */
+.card:has(.card-icon) { min-height: 256px; box-sizing: border-box; }
