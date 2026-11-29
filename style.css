@@ -485,4 +485,3 @@ section.accent > h2::before { content: ""; display: block; width: 56px; height: 
 .card { position: relative; }
 .card .card-icon { position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; }
 .card:has(.card-icon) .tag, .card:has(.card-icon) h3 { padding-right: 3.75rem; }
-.contact-grid h2 { margin-top: 0; }
