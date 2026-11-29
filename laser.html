@@ -43,7 +43,7 @@
         </ul>
       </nav>
       </div>
-      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
       </button>
     </div>
@@ -222,7 +222,11 @@
         var t = root.getAttribute("data-theme");
         return t ? t === "dark" : !!(mq && mq.matches);
       }
-      function syncTheme() { themeBtn.setAttribute("aria-pressed", isDark() ? "true" : "false"); }
+      function syncTheme() {
+        var dark = isDark();
+        themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+        themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      }
       themeBtn.addEventListener("click", function () {
         var next = isDark() ? "light" : "dark";
         root.setAttribute("data-theme", next);
