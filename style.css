@@ -502,12 +502,12 @@ html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0a101d; }
 /* ...and the same minimum height on the Home, Professional and Graduate pages */
 .card:has(.card-icon) { min-height: 256px; box-sizing: border-box; }
 
-/* Card hover: clickable cards lift and gain a gold border; the whole card is the link */
+/* Card hover: clickable cards lift and gain a light blue border (gold in dark mode); the whole card is the link */
 .card:has(a) { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
 .card:has(a):hover, .card:has(a):focus-within {
   transform: translateY(-4px);
-  border-color: var(--amber);
-  box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(20, 33, 61, 0.16);
+  border-color: #8fa3c7;
+  box-shadow: 0 0 0 1px #8fa3c7, 0 10px 24px rgba(20, 33, 61, 0.16);
 }
 /* Stretch the card's main link over the whole card */
 .card :is(h2, h3) > a::after,
@@ -519,6 +519,6 @@ html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0a101d; }
   .card:has(a):hover, .card:has(a):focus-within { transform: none; }
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .card:has(a):hover, html:not([data-theme="light"]) .card:has(a):focus-within { box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(0, 0, 0, 0.5); }
+  html:not([data-theme="light"]) .card:has(a):hover, html:not([data-theme="light"]) .card:has(a):focus-within { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(0, 0, 0, 0.5); }
 }
-html[data-theme="dark"] .card:has(a):hover, html[data-theme="dark"] .card:has(a):focus-within { box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(0, 0, 0, 0.5); }
+html[data-theme="dark"] .card:has(a):hover, html[data-theme="dark"] .card:has(a):focus-within { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(0, 0, 0, 0.5); }
