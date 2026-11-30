@@ -638,3 +638,10 @@ html[data-theme="dark"] .contact-form { background: linear-gradient(135deg, rgba
   html.js .site-menu, html.js.menu-open .site-menu { transition: none; transform: none; }
 }
 
+
+/* Mouse hover: a diffused glow instead of a hard outline. Keyboard focus keeps the crisp outline above. */
+.card:has(a):hover:not(:has(a:focus-visible)) { border-color: rgba(154, 164, 176, 0.7); box-shadow: 0 0 14px 2px rgba(154, 164, 176, 0.45), 0 10px 24px rgba(29, 34, 40, 0.14); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .card:has(a):hover:not(:has(a:focus-visible)) { border-color: rgba(58, 183, 224, 0.5); box-shadow: 0 0 18px 2px rgba(58, 183, 224, 0.28), 0 10px 24px rgba(0, 0, 0, 0.5); }
+}
+html[data-theme="dark"] .card:has(a):hover:not(:has(a:focus-visible)) { border-color: rgba(58, 183, 224, 0.5); box-shadow: 0 0 18px 2px rgba(58, 183, 224, 0.28), 0 10px 24px rgba(0, 0, 0, 0.5); }
