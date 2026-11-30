@@ -371,7 +371,6 @@ html[data-theme="dark"] { color-scheme: dark; }
   html:not([data-theme="light"]) .form-status.ok { color: #7ed69a; }
   html:not([data-theme="light"]) .form-status.error { color: #ff9b9b; }
   html:not([data-theme="light"]) .figure img { border-color: var(--line); }
-  html:not([data-theme="light"]) .flow, html:not([data-theme="light"]) .chart { background: #f5f6f7; border-radius: 8px; padding: 0.75rem; }
   html:not([data-theme="light"]) .badge { background: #ffffff; border-radius: 6px; padding: 6px; }
 }
 html[data-theme="dark"] {
@@ -397,7 +396,6 @@ html[data-theme="dark"] .download:hover { background: #6cc9e8; color: #1d2228; }
 html[data-theme="dark"] .form-status.ok { color: #7ed69a; }
 html[data-theme="dark"] .form-status.error { color: #ff9b9b; }
 html[data-theme="dark"] .figure img { border-color: var(--line); }
-html[data-theme="dark"] .flow, html[data-theme="dark"] .chart { background: #f5f6f7; border-radius: 8px; padding: 0.75rem; }
 html[data-theme="dark"] .badge { background: #ffffff; border-radius: 6px; padding: 6px; }
 
 /* Light/dark toggle (shown only when JavaScript runs) */
@@ -544,7 +542,7 @@ html[data-theme="dark"] .card-icon [stroke="#0f6b8c"] { stroke: #6cc9e8; }
 
 /* Flowcharts draw themselves step by step (flow-anim.js adds these classes only when motion is allowed) */
 svg.flow .fa-hide { opacity: 0; transform: scale(0.92); transform-box: fill-box; transform-origin: center; }
-svg.flow .fa-hide.fa-show { opacity: 1; transform: none; transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
+svg.flow .fa-hide.fa-show { opacity: 1; transform: none; transition: opacity 0.45s ease-out, transform 0.45s ease-out; }
 @media print { svg.flow .fa-hide { opacity: 1; transform: none; } }
 
 /* Light/dark button: on hover or keyboard focus the electron travels once around its orbit */
@@ -553,3 +551,33 @@ html.js .theme-toggle::after { transform-origin: 3px calc(1.25rem + 2px); }
 @keyframes electron-orbit { to { transform: rotate(360deg); } }
 html.js .theme-toggle:hover::after, html.js .theme-toggle:focus-visible::after { animation: electron-orbit 1.1s ease-in-out 1; }
 @media (prefers-reduced-motion: reduce) { html.js .theme-toggle::after { animation: none !important; } }
+
+/* Dark mode: flowcharts and the HPGe chart sit directly on the page, with dark boxes and light lines */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) svg.flow g[fill="#1a1a1a"] { fill: #e4e7ea; }
+  html:not([data-theme="light"]) svg.flow [fill="#4a5568"] { fill: #aab2bc; }
+  html:not([data-theme="light"]) svg.flow polygon[fill="#ffffff"] { fill: #121417; }
+  html:not([data-theme="light"]) svg.flow rect[fill="#eff2f4"] { fill: #1e2228; }
+  html:not([data-theme="light"]) svg.flow [stroke="#1d2228"] { stroke: #8a939d; }
+  html:not([data-theme="light"]) svg.flow marker path { fill: #8a939d; }
+  html:not([data-theme="light"]) svg.flow rect[fill="#3ab7e0"] { stroke: #3ab7e0; }
+  html:not([data-theme="light"]) svg.chart g[stroke="#d9dee3"] { stroke: #3a414a; }
+  html:not([data-theme="light"]) svg.chart path[stroke="#1a1a1a"] { stroke: #aab2bc; }
+  html:not([data-theme="light"]) svg.chart g[fill="#1a1a1a"] { fill: #e4e7ea; }
+  html:not([data-theme="light"]) svg.chart text[fill="#1d2228"] { fill: #eceff2; }
+  html:not([data-theme="light"]) svg.chart [fill="#0f6b8c"] { fill: #6cc9e8; }
+  html:not([data-theme="light"]) svg.chart [stroke="#0f6b8c"] { stroke: #6cc9e8; }
+}
+html[data-theme="dark"] svg.flow g[fill="#1a1a1a"] { fill: #e4e7ea; }
+html[data-theme="dark"] svg.flow [fill="#4a5568"] { fill: #aab2bc; }
+html[data-theme="dark"] svg.flow polygon[fill="#ffffff"] { fill: #121417; }
+html[data-theme="dark"] svg.flow rect[fill="#eff2f4"] { fill: #1e2228; }
+html[data-theme="dark"] svg.flow [stroke="#1d2228"] { stroke: #8a939d; }
+html[data-theme="dark"] svg.flow marker path { fill: #8a939d; }
+html[data-theme="dark"] svg.flow rect[fill="#3ab7e0"] { stroke: #3ab7e0; }
+html[data-theme="dark"] svg.chart g[stroke="#d9dee3"] { stroke: #3a414a; }
+html[data-theme="dark"] svg.chart path[stroke="#1a1a1a"] { stroke: #aab2bc; }
+html[data-theme="dark"] svg.chart g[fill="#1a1a1a"] { fill: #e4e7ea; }
+html[data-theme="dark"] svg.chart text[fill="#1d2228"] { fill: #eceff2; }
+html[data-theme="dark"] svg.chart [fill="#0f6b8c"] { fill: #6cc9e8; }
+html[data-theme="dark"] svg.chart [stroke="#0f6b8c"] { stroke: #6cc9e8; }

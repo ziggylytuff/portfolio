@@ -3,8 +3,8 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;
-  var STEP = 340;   // ms between flowchart steps
-  var DRAW = 320;   // ms to draw one arrow
+  var STEP = 550;   // ms between flowchart steps
+  var DRAW = 450;   // ms to draw one arrow
 
   function box(el) { var b = el.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }
   function inside(p, b, pad) { return p.x >= b.x - pad && p.x <= b.x + b.w + pad && p.y >= b.y - pad && p.y <= b.y + b.h + pad; }
