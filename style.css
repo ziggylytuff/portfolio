@@ -461,11 +461,11 @@ html { overflow-x: clip; }
   margin: calc(-2.5rem - var(--hh, 0px)) calc(50% - 50vw) 2rem;
   padding: calc(5rem + var(--hh, 0px)) 0 4.5rem;
   background:
-    linear-gradient(90deg, rgba(29, 34, 40, 0.75) 0%, rgba(29, 34, 40, 0.5) 40%, rgba(29, 34, 40, 0) 65%),
-    url("files/images/hero-1200.jpg") center 45% / cover no-repeat;
+    linear-gradient(90deg, rgba(29, 34, 40, 0.82) 0%, rgba(29, 34, 40, 0.74) max(780px, 50% + 180px), rgba(29, 34, 40, 0.3) max(1000px, 70% + 100px), rgba(29, 34, 40, 0) max(1250px, 90%)),
+    url("files/images/lab-1200.jpg") center 50% / cover no-repeat;
   background:
-    linear-gradient(90deg, rgba(29, 34, 40, 0.75) 0%, rgba(29, 34, 40, 0.5) 40%, rgba(29, 34, 40, 0) 65%),
-    image-set(url("files/images/hero-1200.jpg") 1x, url("files/images/hero-2400.jpg") 2x) center 45% / cover no-repeat;
+    linear-gradient(90deg, rgba(29, 34, 40, 0.82) 0%, rgba(29, 34, 40, 0.74) max(780px, 50% + 180px), rgba(29, 34, 40, 0.3) max(1000px, 70% + 100px), rgba(29, 34, 40, 0) max(1250px, 90%)),
+    image-set(url("files/images/lab-1200.jpg") 1x, url("files/images/lab-2048.jpg") 2x) center 50% / cover no-repeat;
 }
 .hero-band-inner { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; }
 .hero-band .eyebrow { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
@@ -475,8 +475,8 @@ html { overflow-x: clip; }
   .hero-band {
     margin-top: calc(-1.75rem - var(--hh, 0px)); padding: calc(3rem + var(--hh, 0px)) 0 2.75rem;
     background:
-      linear-gradient(rgba(29, 34, 40, 0.55), rgba(29, 34, 40, 0.55)),
-      image-set(url("files/images/hero-1200.jpg") 1x, url("files/images/hero-2400.jpg") 2x) 70% 45% / cover no-repeat;
+      linear-gradient(rgba(29, 34, 40, 0.70), rgba(29, 34, 40, 0.70)),
+      image-set(url("files/images/lab-1200.jpg") 1x, url("files/images/lab-2048.jpg") 2x) 40% 50% / cover no-repeat;
   }
   .hero-band h1 { font-size: 2.2rem; }
 }
@@ -645,3 +645,11 @@ html[data-theme="dark"] .contact-form { background: linear-gradient(135deg, rgba
   html:not([data-theme="light"]) .card:has(a):hover:not(:has(a:focus-visible)) { border-color: rgba(58, 183, 224, 0.5); box-shadow: 0 0 18px 2px rgba(58, 183, 224, 0.28), 0 10px 24px rgba(0, 0, 0, 0.5); }
 }
 html[data-theme="dark"] .card:has(a):hover:not(:has(a:focus-visible)) { border-color: rgba(58, 183, 224, 0.5); box-shadow: 0 0 18px 2px rgba(58, 183, 224, 0.28), 0 10px 24px rgba(0, 0, 0, 0.5); }
+
+/* Card photos: a blurred lab photo behind each work card, under a tinted glass layer that keeps text readable */
+:where(.cards) .card.card--photo { background: linear-gradient(145deg, rgba(232, 248, 251, 0.93), rgba(242, 251, 253, 0.90)), var(--card-img) center / cover no-repeat; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) :where(.cards) .card.card--photo { background: linear-gradient(145deg, rgba(10, 26, 31, 0.84), rgba(14, 18, 22, 0.80)), var(--card-img) center / cover no-repeat; }
+}
+html[data-theme="dark"] :where(.cards) .card.card--photo { background: linear-gradient(145deg, rgba(10, 26, 31, 0.84), rgba(14, 18, 22, 0.80)), var(--card-img) center / cover no-repeat; }
+@media print { :where(.cards) .card.card--photo { background: #fff; } }
