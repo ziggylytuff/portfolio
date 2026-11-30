@@ -112,10 +112,12 @@ p { margin: 0 0 1rem; }
 .eyebrow { font-size: 1rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
 .note {
   background: var(--mist);
-  border-left: 5px solid var(--navy);
-  padding: 0.9rem 1.1rem;
+  border-left: 4px solid #9aa4b0;   /* neutral context note: same shape as the "Why it matters" panels, quieter color */
+  border-radius: 6px;
+  padding: 0.9rem 1.25rem;
   margin: 1.25rem 0;
   max-width: 46rem;
+  color: var(--muted);
 }
 
 /* Hero */
@@ -753,3 +755,5 @@ html[data-theme="dark"] .cards .card.uranium:hover .card-icon * { transition: fi
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) body { background: #eef6f8; } }
 html[data-theme="light"] body { background: #eef6f8; }
 @media print { html:not([data-theme="dark"]) body, html[data-theme] body { background: #ffffff; } }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .note { border-left-color: #6b7580; } }
+html[data-theme="dark"] .note { border-left-color: #6b7580; }
