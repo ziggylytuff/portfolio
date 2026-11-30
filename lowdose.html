@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=0b993348">
+  <link rel="stylesheet" href="style.css?v=8d966717">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -141,11 +141,6 @@
         console.log("%c☢", "color:#00b6d1;font-size:64px;line-height:1.1;text-shadow:0 0 12px rgba(0,182,209,0.6)");
         console.log("%cYou found the source.", "color:#00b6d1;font-weight:700;font-size:14px");
         console.log("Safety culture starts with curiosity. Say hi: https://ziggylytuff.github.io/portfolio/#contact");
-      }
-      // Homepage heading rules "fire" once as they come into view
-      if ("IntersectionObserver" in window) {
-        var fireIO = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target._sec.classList.add("fire"); fireIO.unobserve(en.target); } }); }, { threshold: 0.6 });
-        Array.prototype.forEach.call(document.querySelectorAll("section.accent"), function (sec) { fireIO.observe(sec.querySelector("h2")); sec.querySelector("h2")._sec = sec; });
       }
       var nucClicks = [];
       function onNucleus(e) {
