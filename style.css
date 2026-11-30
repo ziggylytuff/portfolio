@@ -609,3 +609,10 @@ html[data-theme="dark"] .site-header::before { background: linear-gradient(180de
 @media (max-height: 30rem) and (orientation: landscape) and (prefers-color-scheme: dark) { html:not([data-theme="light"]).js.menu-open .site-menu { background: rgba(11, 13, 16, 0.84); } }
 @media (max-height: 30rem) and (orientation: landscape) { html[data-theme="dark"].js.menu-open .site-menu { background: rgba(11, 13, 16, 0.84); } }
 @media print { .site-header { background: none !important; box-shadow: none !important; border: 0 !important; } .site-header::before { display: none; } }
+
+/* Contact form panel: glass that shifts from the card cyan to deep blue. Fields stay solid. */
+.contact-form { background: linear-gradient(135deg, rgba(0, 182, 209, 0.14), rgba(15, 107, 140, 0.20)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(15, 107, 140, 0.40); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(15, 107, 140, 0.18); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .contact-form { background: linear-gradient(135deg, rgba(0, 182, 209, 0.14), rgba(15, 107, 140, 0.32)); border-color: rgba(0, 182, 209, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+}
+html[data-theme="dark"] .contact-form { background: linear-gradient(135deg, rgba(0, 182, 209, 0.14), rgba(15, 107, 140, 0.32)); border-color: rgba(0, 182, 209, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
