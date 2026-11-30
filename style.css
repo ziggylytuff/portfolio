@@ -655,15 +655,9 @@ html[data-theme="dark"] :where(.cards) .card.card--photo { background: linear-gr
 @media print { :where(.cards) .card.card--photo { background: #fff; } }
 
 /* ---------- Easter eggs ---------- */
-/* 1. Ten quick clicks on the theme button: the electron flies off, then returns */
+/* 1. Clicking the electron on the theme button: it flies off, then returns */
 @keyframes electron-escape { 0% { transform: none; opacity: 1; } 45% { transform: translate(26px, -30px) scale(0.4); opacity: 0; } 70% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
 html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out 1; }
-.egg-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; z-index: 200;
-  padding: 0.7rem 1.1rem; border-radius: 10px; font-weight: 600; color: #ffffff;
-  background: linear-gradient(180deg, rgba(0, 182, 209, 0.20), rgba(0, 182, 209, 0.08)), rgba(11, 13, 16, 0.88);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(0, 182, 209, 0.4); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.3s ease, transform 0.3s ease; }
-.egg-toast.show { opacity: 1; transform: translate(-50%, 0); }
 /* 2. The 404 page: a nucleus that decays once */
 .decay-head { display: flex; align-items: center; gap: 1rem; }
 .decay-head h1 { margin: 0; }
@@ -689,11 +683,10 @@ html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out
 @media print { .footer-tagline { color: inherit; text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) {
   html.js .theme-toggle.decay::after { animation: none; }
-  .egg-toast { transition: none; }
   .decay-atom .p, .decay-atom .nucleus { animation: none; }
   .footer-tagline { transition: none; }
 }
-@media print { .egg-toast, .decay-atom { display: none; } }
+@media print { .decay-atom { display: none; } }
 /* Light mode: slightly deeper link blue on photo cards, so the photo can show through more */
 :where(.cards) .card.card--photo a { color: #0a4a62; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) :where(.cards) .card.card--photo a { color: var(--link); } }

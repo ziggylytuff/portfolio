@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=16c679cd">
+  <link rel="stylesheet" href="style.css?v=51f9f049">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -230,27 +230,27 @@
         themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
         themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode";
       }
-      themeBtn.addEventListener("click", function () {
+      // Easter egg: clicking the electron itself (not the rest of the button) makes it "decay" instead of switching themes
+      function onElectron(e) {
+        if (!e.detail) return false;                       // keyboard presses never count
+        var r = themeBtn.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = r.height / 2 + 1;
+        var m = getComputedStyle(themeBtn, "::after").transform, ang = 0;
+        if (m && m !== "none") { var v = m.match(/-?[0-9.e]+/g).map(Number); ang = Math.atan2(v[1], v[0]); }
+        var ex = cx + rad * Math.sin(ang), ey = cy - rad * Math.cos(ang);
+        return Math.hypot(e.clientX - ex, e.clientY - ey) <= 9;
+      }
+      themeBtn.addEventListener("click", function (e) {
+        if (onElectron(e)) {
+          themeBtn.classList.remove("decay"); void themeBtn.offsetWidth; themeBtn.classList.add("decay");
+          setTimeout(function () { themeBtn.classList.remove("decay"); }, 1800);
+          return;
+        }
         var next = isDark() ? "light" : "dark";
         root.setAttribute("data-theme", next);
         try { localStorage.setItem("theme", next); } catch (e) {}
         syncTheme();
-        // Easter egg: ten quick clicks and the electron "decays"
-        var now = Date.now();
-        clicks = clicks.filter(function (t) { return now - t < 6000; });
-        clicks.push(now);
-        if (clicks.length >= 10) {
-          clicks = [];
-          themeBtn.classList.remove("decay"); void themeBtn.offsetWidth; themeBtn.classList.add("decay");
-          setTimeout(function () { themeBtn.classList.remove("decay"); }, 1800);
-          var toast = document.getElementById("egg-toast");
-          if (!toast) { toast = document.createElement("div"); toast.id = "egg-toast"; toast.className = "egg-toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast); }
-          toast.textContent = "Half-life reached. Electron restored.";
-          toast.classList.add("show");
-          clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove("show"); toast.textContent = ""; }, 3500);
-        }
       });
-      var clicks = [];
       if (mq && mq.addEventListener) mq.addEventListener("change", syncTheme);
       syncTheme();
       pad();
