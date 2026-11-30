@@ -1,4 +1,4 @@
-/* Ignacio Jimenez portfolio: one sans-serif font, graphite + Cherenkov blue, radiation-sign yellow and plum icons, 19px base text */
+/* Ignacio Jimenez portfolio: one sans-serif font, graphite + Cherenkov blue, pale blue icons, 19px base text */
 :root {
   --green: #2e7d32; --green-bg: #eef6ee;
   --navy: #1d2228;
@@ -529,3 +529,15 @@ html[data-theme="dark"] .card:has(a):hover, html[data-theme="dark"] .card:has(a:
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --green: #4caf50; --green-bg: rgba(76, 175, 80, 0.12); } }
 html[data-theme="dark"] { --green: #4caf50; --green-bg: rgba(76, 175, 80, 0.12); }
 @media print { .why-call { break-inside: avoid; } }
+
+/* Card icons: pale blue circle with deep blue symbol; muted blue tint in dark mode */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .card-icon [fill="#e1f3fa"] { fill: #1b3440; }
+  html:not([data-theme="light"]) .card-icon [stroke="#e1f3fa"] { stroke: #1b3440; }
+  html:not([data-theme="light"]) .card-icon [fill="#0f6b8c"] { fill: #6cc9e8; }
+  html:not([data-theme="light"]) .card-icon [stroke="#0f6b8c"] { stroke: #6cc9e8; }
+}
+html[data-theme="dark"] .card-icon [fill="#e1f3fa"] { fill: #1b3440; }
+html[data-theme="dark"] .card-icon [stroke="#e1f3fa"] { stroke: #1b3440; }
+html[data-theme="dark"] .card-icon [fill="#0f6b8c"] { fill: #6cc9e8; }
+html[data-theme="dark"] .card-icon [stroke="#0f6b8c"] { stroke: #6cc9e8; }
