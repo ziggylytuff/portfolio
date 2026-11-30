@@ -589,3 +589,24 @@ html[data-theme="dark"] svg.chart [stroke="#0f6b8c"] { stroke: #6cc9e8; }
 }
 html[data-theme="dark"] .glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
 @media print { .glass .card { background: #fff; backdrop-filter: none; box-shadow: none; } }
+
+/* Sticky header: dark cyan-tinted frosted glass; the page blurs through as it scrolls underneath.
+   The glass sits on a ::before layer, so the landscape menu panel inside the header can blur the page too. */
+.site-header { background: transparent; border-bottom: 1px solid rgba(0, 182, 209, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 18px rgba(0, 182, 209, 0.12); }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 182, 209, 0.20), rgba(0, 182, 209, 0.08)), rgba(29, 34, 40, 0.80); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header::before { background: linear-gradient(180deg, rgba(0, 182, 209, 0.20), rgba(0, 182, 209, 0.08)), rgba(29, 34, 40, 0.96); } }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .site-header { background: transparent; border-bottom: 1px solid rgba(0, 182, 209, 0.32); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+  html:not([data-theme="light"]) .site-header::before { background: linear-gradient(180deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)), rgba(11, 13, 16, 0.80); }
+}
+html[data-theme="dark"] .site-header { background: transparent; border-bottom: 1px solid rgba(0, 182, 209, 0.32); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+html[data-theme="dark"] .site-header::before { background: linear-gradient(180deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)), rgba(11, 13, 16, 0.80); }
+@media (max-height: 30rem) and (orientation: landscape) {
+  html.js .site-header { border-bottom: 0; border-right: 1px solid rgba(0, 182, 209, 0.38); }
+  /* Landscape menu panel: graphite frosted glass */
+  html.js.menu-open .site-menu { background: rgba(29, 34, 40, 0.84); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  html:not([data-theme="light"]).js.menu-open .site-menu { background: rgba(29, 34, 40, 0.84); }
+}
+@media (max-height: 30rem) and (orientation: landscape) and (prefers-color-scheme: dark) { html:not([data-theme="light"]).js.menu-open .site-menu { background: rgba(11, 13, 16, 0.84); } }
+@media (max-height: 30rem) and (orientation: landscape) { html[data-theme="dark"].js.menu-open .site-menu { background: rgba(11, 13, 16, 0.84); } }
+@media print { .site-header { background: none !important; box-shadow: none !important; border: 0 !important; } .site-header::before { display: none; } }
