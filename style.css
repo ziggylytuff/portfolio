@@ -582,14 +582,10 @@ html[data-theme="dark"] svg.chart text[fill="#1d2228"] { fill: #eceff2; }
 html[data-theme="dark"] svg.chart [fill="#0f6b8c"] { fill: #6cc9e8; }
 html[data-theme="dark"] svg.chart [stroke="#0f6b8c"] { stroke: #6cc9e8; }
 
-/* Homepage "Explore my work": frosted glass cards over the Nebraska photo */
-.glass .cards { padding: 1.5rem; border-radius: 14px; background: url(files/images/hero-1200.jpg) center 60% / cover; background-image: image-set(url(files/images/hero-1200.jpg) 1x, url(files/images/hero-2400.jpg) 2x); }
-.glass .card { background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-color: rgba(255, 255, 255, 0.75); box-shadow: 0 4px 18px rgba(29, 34, 40, 0.1); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass .card { background: rgba(255, 255, 255, 0.9); } }
+/* Homepage "Explore my work": frosted glass cards tinted #00b6d1 (no photo behind them) */
+.glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.07)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-color: rgba(0, 182, 209, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 18px rgba(0, 182, 209, 0.12); }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .glass .cards { background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), image-set(url(files/images/hero-1200.jpg) 1x, url(files/images/hero-2400.jpg) 2x); }
-  html:not([data-theme="light"]) .glass .card { background: rgba(18, 20, 23, 0.68); border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+  html:not([data-theme="light"]) .glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
 }
-html[data-theme="dark"] .glass .cards { background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), image-set(url(files/images/hero-1200.jpg) 1x, url(files/images/hero-2400.jpg) 2x); }
-html[data-theme="dark"] .glass .card { background: rgba(18, 20, 23, 0.68); border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
-@media print { .glass .cards { background: none; padding: 0; } .glass .card { background: #fff; backdrop-filter: none; } }
+html[data-theme="dark"] .glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
+@media print { .glass .card { background: #fff; backdrop-filter: none; box-shadow: none; } }
