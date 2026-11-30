@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=366860f8">
+  <link rel="stylesheet" href="style.css?v=f84da8a1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -245,8 +245,8 @@
           if (host) {
             var r = host.getBoundingClientRect();
             host.style.setProperty("--lx", (lpX - r.left) + "px"); host.style.setProperty("--ly", (lpY - r.top) + "px");
-            host.classList.add("lp-lit"); lpDot.classList.add("scattered");
-          } else lpDot.classList.remove("scattered");
+            host.classList.add("lp-lit"); lpDot.classList.add("scattered"); lpDot.classList.toggle("bloom", host.classList.contains("uranium"));
+          } else { lpDot.classList.remove("scattered"); lpDot.classList.remove("bloom"); }
         };
         var lpQueue = function () { if (!lpQueued) { lpQueued = true; requestAnimationFrame(lpUpdate); } };
         document.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; lpX = e.clientX; lpY = e.clientY; lpDot.classList.add("on"); lpQueue(); });
