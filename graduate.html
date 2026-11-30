@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=b7081b9d">
+  <link rel="stylesheet" href="style.css?v=d8efd7a0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -147,7 +147,12 @@
       });
       themeBtn.addEventListener("click", function (e) {
         if (onElectron(e)) {
-          // the electron escapes, and a passing electron is captured into the orbit
+          // the electron escapes, and a passing electron is captured into the orbit, arriving from a new direction each time
+          var th = (-30 + Math.random() * 240) * Math.PI / 180;     // right, below or left (never from above, which is off-screen)
+          var ca = th * 180 / Math.PI + 90; while (ca > -20) ca -= 360;  // where it joins the orbit, then slides clockwise to the top
+          themeBtn.style.setProperty("--in-x", Math.round(Math.cos(th) * 90) + "px");
+          themeBtn.style.setProperty("--in-y", Math.round(Math.sin(th) * 90) + "px");
+          themeBtn.style.setProperty("--in-a", Math.round(ca) + "deg");
           themeBtn.classList.remove("decay"); void themeBtn.offsetWidth; themeBtn.classList.add("decay");
           setTimeout(function () { themeBtn.classList.remove("decay"); }, 2600);
           return;

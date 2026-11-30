@@ -656,13 +656,13 @@ html[data-theme="dark"] :where(.cards) .card.card--photo { background: linear-gr
 
 /* ---------- Easter eggs ---------- */
 /* 1. Clicking the electron on the theme button: it flies off, then returns */
-/* The electron escapes up and to the right; then a passing electron swoops in from the left and is captured into the orbit */
+/* The electron escapes up and to the right; then a passing electron swoops in (from a random direction set by the page script) and is captured into the orbit */
 @keyframes electron-escape {
   0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
   30%  { transform: translate(34px, -34px) rotate(0deg) scale(0.5); opacity: 0; }
-  38%  { transform: translate(-90px, 26px) rotate(-200deg) scale(0.8); opacity: 0; animation-timing-function: ease-out; }
-  44%  { transform: translate(-78px, 22px) rotate(-200deg) scale(0.9); opacity: 1; animation-timing-function: ease-in-out; }
-  78%  { transform: translate(0, 0) rotate(-110deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
+  38%  { transform: translate(var(--in-x, -90px), var(--in-y, 26px)) rotate(calc(var(--in-a, -110deg) - 90deg)) scale(0.8); opacity: 0; animation-timing-function: ease-out; }
+  44%  { transform: translate(calc(var(--in-x, -90px) * 0.87), calc(var(--in-y, 26px) * 0.87)) rotate(calc(var(--in-a, -110deg) - 90deg)) scale(0.9); opacity: 1; animation-timing-function: ease-in-out; }
+  78%  { transform: translate(0, 0) rotate(var(--in-a, -110deg)) scale(1); opacity: 1; animation-timing-function: ease-out; }
   100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
 }
 html.js .theme-toggle.decay::after { animation: electron-escape 2.4s linear 1; }
