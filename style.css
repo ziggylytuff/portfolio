@@ -592,12 +592,12 @@ html[data-theme="dark"] svg.chart [fill="#0f6b8c"] { fill: #6cc9e8; }
 html[data-theme="dark"] svg.chart [stroke="#0f6b8c"] { stroke: #6cc9e8; }
 
 /* Homepage "Explore my work": frosted glass cards tinted #00b6d1 (no photo behind them) */
-.glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.07)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-color: rgba(0, 182, 209, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 18px rgba(0, 182, 209, 0.12); }
+:where(.glass, .cards) .card:has(a) { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.07)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-color: rgba(0, 182, 209, 0.38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 18px rgba(0, 182, 209, 0.12); }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
+  html:not([data-theme="light"]) :where(.glass, .cards) .card:has(a) { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
 }
-html[data-theme="dark"] .glass .card { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
-@media print { .glass .card { background: #fff; backdrop-filter: none; box-shadow: none; } }
+html[data-theme="dark"] :where(.glass, .cards) .card:has(a) { background: linear-gradient(145deg, rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06)); border-color: rgba(0, 182, 209, 0.32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 18px rgba(0, 0, 0, 0.35); }
+@media print { :where(.glass, .cards) .card:has(a) { background: #fff; backdrop-filter: none; box-shadow: none; } }
 
 /* Sticky header: dark cyan-tinted frosted glass; the page blurs through as it scrolls underneath.
    The glass sits on a ::before layer, so the landscape menu panel inside the header can blur the page too. */
