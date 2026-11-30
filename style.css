@@ -1,5 +1,6 @@
 /* Ignacio Jimenez portfolio: one sans-serif font, graphite + Cherenkov blue, radiation-sign yellow and plum icons, 19px base text */
 :root {
+  --green: #2e7d32; --green-bg: #eef6ee;
   --navy: #1d2228;
   --navy-2: #2e353e;
   --amber: #3ab7e0;
@@ -130,7 +131,7 @@ p { margin: 0 0 1rem; }
   gap: 1.5rem;
 }
 .stats li {
-  border-left: 3px solid var(--amber);
+  border-left: 3px solid var(--green);
   padding: 0.25rem 0 0.25rem 1rem;
 }
 .stats .num { display: block; font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
@@ -521,3 +522,10 @@ html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0b0d10; }
   html:not([data-theme="light"]) .card:has(a):hover, html:not([data-theme="light"]) .card:has(a:focus-visible) { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(0, 0, 0, 0.5); }
 }
 html[data-theme="dark"] .card:has(a):hover, html[data-theme="dark"] .card:has(a:focus-visible) { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 10px 24px rgba(0, 0, 0, 0.5); }
+
+/* Forest green marks key facts: stat lines and the "Why it matters" panels */
+.why-call { background: var(--green-bg); border-left: 4px solid var(--green); border-radius: 6px; padding: 1rem 1.25rem; margin: 0 0 1.25rem; }
+.why-call p:last-child { margin-bottom: 0; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --green: #4caf50; --green-bg: rgba(76, 175, 80, 0.12); } }
+html[data-theme="dark"] { --green: #4caf50; --green-bg: rgba(76, 175, 80, 0.12); }
+@media print { .why-call { break-inside: avoid; } }
