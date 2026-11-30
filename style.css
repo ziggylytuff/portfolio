@@ -721,3 +721,19 @@ html[data-theme="dark"] :where(.cards) .card.card--photo a { color: var(--link);
   background: #00b6d1; box-shadow: 0 0 6px 2px rgba(0, 182, 209, 0.8); pointer-events: none; animation: beta-out 0.9s ease-out 1 forwards; }
 .card .beta-p::before { content: ""; position: absolute; right: 2px; top: 1.5px; width: 22px; height: 2px; border-radius: 1px;
   background: linear-gradient(90deg, rgba(0, 182, 209, 0), rgba(0, 182, 209, 0.8)); transform-origin: right center; transform: rotate(var(--ba)); }
+
+/* Laser pointer (mouse only; created by the page script) */
+.lp-dot { position: fixed; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; pointer-events: none; z-index: 9999;
+  background: rgb(0, 182, 209); box-shadow: 0 0 4px 1px rgba(0, 182, 209, 0.9), 0 0 12px 4px rgba(0, 182, 209, 0.45); opacity: 0; transition: opacity 0.15s; }
+.lp-dot.on { opacity: 1; }
+.lp-dot.on.scattered { opacity: 0; }
+/* Inside the glass the beam scatters: a soft glow behind the text, centered on the pointer */
+.cards .card { isolation: isolate; }
+.contact-form { position: relative; isolation: isolate; }
+.cards .card::before, .contact-form::before, .site-header::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity 0.2s; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06) 70px, rgba(0, 182, 209, 0) 170px); }
+.cards .card.lp-lit::before, .contact-form.lp-lit::before, .site-header.lp-lit::after { opacity: 1; }
+@media print { .lp-dot, .cards .card::before, .contact-form::before, .site-header::after { display: none; } }
+/* Dark mode: a fainter glow, since light added behind light text lowers its contrast */
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .cards .card::before, html:not([data-theme="light"]) .contact-form::before, html:not([data-theme="light"]) .site-header::after { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.09), rgba(0, 182, 209, 0.035) 70px, rgba(0, 182, 209, 0) 170px); } }
+html[data-theme="dark"] .cards .card::before, html[data-theme="dark"] .contact-form::before, html[data-theme="dark"] .site-header::after { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.09), rgba(0, 182, 209, 0.035) 70px, rgba(0, 182, 209, 0) 170px); }
