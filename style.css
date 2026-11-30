@@ -285,8 +285,8 @@ h3 { clear: both; }
     transform: none;
     transition: clip-path 0.3s ease, transform 0.3s ease, visibility 0s;
   }
-  html.js.menu-open .site-name { display: block; margin-bottom: 0.5rem; }
-  html.js.menu-open .site-name span { display: none; }
+  html.js .site-menu .site-name { display: block; margin-bottom: 0.5rem; }
+  html.js .site-menu .site-name span { display: none; }
   html.js .site-nav ul { flex-direction: column; gap: 0; }
   html.js .site-nav a { padding: 0.45rem 0; font-size: 1rem; }
   html.js .skip-link:focus { left: 5rem; }
