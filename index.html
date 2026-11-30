@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=f84da8a1">
+  <link rel="stylesheet" href="style.css?v=8f4aa79d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -215,29 +215,6 @@
         console.log("%c☢", "color:#00b6d1;font-size:64px;line-height:1.1;text-shadow:0 0 12px rgba(0,182,209,0.6)");
         console.log("%cYou found the source.", "color:#00b6d1;font-weight:700;font-size:14px");
         console.log("Safety culture starts with curiosity. Say hi: https://ziggylytuff.github.io/portfolio/#contact");
-      }
-      // Laser pointer: a small Cherenkov blue dot follows the mouse and scatters into a soft glow inside the glass
-      // (mouse and trackpad only; off for touch screens and for visitors who turn off animations)
-      if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        var lpDot = document.createElement("div"), lpHost = null, lpX = -99, lpY = -99, lpQueued = false;
-        lpDot.className = "lp-dot"; lpDot.setAttribute("aria-hidden", "true"); document.body.appendChild(lpDot);
-        var lpUpdate = function () {
-          lpQueued = false;
-          lpDot.style.transform = "translate(" + lpX + "px," + lpY + "px)";
-          var under = document.elementFromPoint(lpX, lpY);
-          var host = under && under.closest ? under.closest(".cards .card, .contact-form, .site-header") : null;
-          if (lpHost && lpHost !== host) lpHost.classList.remove("lp-lit");
-          lpHost = host;
-          if (host) {
-            var r = host.getBoundingClientRect();
-            host.style.setProperty("--lx", (lpX - r.left) + "px"); host.style.setProperty("--ly", (lpY - r.top) + "px");
-            host.classList.add("lp-lit"); lpDot.classList.add("scattered"); lpDot.classList.toggle("bloom", host.classList.contains("uranium"));
-          } else { lpDot.classList.remove("scattered"); lpDot.classList.remove("bloom"); }
-        };
-        var lpQueue = function () { if (!lpQueued) { lpQueued = true; requestAnimationFrame(lpUpdate); } };
-        document.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; lpX = e.clientX; lpY = e.clientY; lpDot.classList.add("on"); lpQueue(); });
-        window.addEventListener("scroll", function () { if (lpDot.classList.contains("on")) lpQueue(); }, { passive: true });
-        document.documentElement.addEventListener("mouseleave", function () { lpDot.classList.remove("on"); if (lpHost) lpHost.classList.remove("lp-lit"); lpHost = null; });
       }
       var nucClicks = [];
       function onNucleus(e) {

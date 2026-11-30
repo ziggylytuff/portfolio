@@ -722,29 +722,28 @@ html[data-theme="dark"] :where(.cards) .card.card--photo a { color: var(--link);
 .card .beta-p::before { content: ""; position: absolute; right: 2px; top: 1.5px; width: 22px; height: 2px; border-radius: 1px;
   background: linear-gradient(90deg, rgba(0, 182, 209, 0), rgba(0, 182, 209, 0.8)); transform-origin: right center; transform: rotate(var(--ba)); }
 
-/* Laser pointer (mouse only; created by the page script) */
-.lp-dot { position: fixed; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; pointer-events: none; z-index: 9999;
-  background: rgb(0, 182, 209); box-shadow: 0 0 4px 1px rgba(0, 182, 209, 0.9), 0 0 12px 4px rgba(0, 182, 209, 0.45); opacity: 0; transition: opacity 0.15s; }
-.lp-dot.on { opacity: 1; }
-.lp-dot.on.scattered { opacity: 0; }
-/* Inside the glass the beam scatters: a soft glow behind the text, centered on the pointer */
-.cards .card { isolation: isolate; }
-.contact-form { position: relative; isolation: isolate; }
-.cards .card::before, .contact-form::before, .site-header::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  opacity: 0; transition: opacity 0.2s; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.16), rgba(0, 182, 209, 0.06) 70px, rgba(0, 182, 209, 0) 170px); }
-.cards .card.lp-lit::before, .contact-form.lp-lit::before, .site-header.lp-lit::after { opacity: 1; }
-@media print { .lp-dot, .cards .card::before, .contact-form::before, .site-header::after { display: none; } }
-/* Dark mode: a fainter glow, since light added behind light text lowers its contrast.
-   On the license card the scattered light fluoresces green instead, like uranium glass under UV */
+/* Uranium glass: in dark mode the license card fluoresces green on hover or keyboard focus, like uranium glass under UV light.
+   The glass turns deep green behind the text, the edge glows, and the icon shifts from cyan to green. */
+.cards .card.uranium { isolation: isolate; }
+.cards .card.uranium .card-icon * { transition: fill 0.35s ease, stroke 0.35s ease; }
+.cards .card.uranium .card-icon { transition: filter 0.35s ease; }
+.cards .card.uranium { transition: transform 0.18s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .cards .card::before, html:not([data-theme="light"]) .contact-form::before, html:not([data-theme="light"]) .site-header::after { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.09), rgba(0, 182, 209, 0.035) 70px, rgba(0, 182, 209, 0) 170px); }
-  html:not([data-theme="light"]) .cards .card.uranium::before { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(70, 255, 120, 0.09), rgba(70, 255, 120, 0.07) 90px, rgba(70, 255, 120, 0.035) 170px, rgba(70, 255, 120, 0) 280px); }
+  html:not([data-theme="light"]) .cards .card.uranium::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+    background: radial-gradient(ellipse at 50% 55%, rgba(10, 62, 26, 0.92), rgba(6, 44, 18, 0.9) 70%), rgba(6, 44, 18, 0.9); }
+  html:not([data-theme="light"]) .cards .card.uranium:hover::before, html:not([data-theme="light"]) .cards .card.uranium:has(a:focus-visible)::before { opacity: 1; }
+  html:not([data-theme="light"]) .cards .card.uranium:hover, html:not([data-theme="light"]) .cards .card.uranium:has(a:focus-visible) { border-color: #5dff8a; box-shadow: 0 0 0 1px #5dff8a, 0 0 24px rgba(93, 255, 138, 0.5), inset 0 0 14px rgba(93, 255, 138, 0.35); }
+  html:not([data-theme="light"]) .cards .card.uranium:hover .card-icon [fill="#e1f3fa"], html:not([data-theme="light"]) .cards .card.uranium:has(a:focus-visible) .card-icon [fill="#e1f3fa"] { fill: #0d3d1c; }
+  html:not([data-theme="light"]) .cards .card.uranium:hover .card-icon [fill="#0f6b8c"], html:not([data-theme="light"]) .cards .card.uranium:has(a:focus-visible) .card-icon [fill="#0f6b8c"] { fill: #5dff8a; }
+  html:not([data-theme="light"]) .cards .card.uranium:hover .card-icon [stroke="#0f6b8c"], html:not([data-theme="light"]) .cards .card.uranium:has(a:focus-visible) .card-icon [stroke="#0f6b8c"] { stroke: #5dff8a; }
+  html:not([data-theme="light"]) .cards .card.uranium:hover .card-icon, html:not([data-theme="light"]) .cards .card.uranium:has(a:focus-visible) .card-icon { filter: drop-shadow(0 0 4px rgba(93, 255, 138, 0.8)); }
 }
-html[data-theme="dark"] .cards .card::before, html[data-theme="dark"] .contact-form::before, html[data-theme="dark"] .site-header::after { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.09), rgba(0, 182, 209, 0.035) 70px, rgba(0, 182, 209, 0) 170px); }
-html[data-theme="dark"] .cards .card.uranium::before { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(70, 255, 120, 0.09), rgba(70, 255, 120, 0.07) 90px, rgba(70, 255, 120, 0.035) 170px, rgba(70, 255, 120, 0) 280px); }
-/* Uranium glass: over the license card in dark mode, the pointer becomes a green fluorescent bloom that follows the mouse */
-.lp-dot { transition: opacity 0.15s, width 0.2s, height 0.2s, margin 0.2s; }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .lp-dot.on.scattered.bloom { opacity: 1; width: 110px; height: 110px; margin: -55px 0 0 -55px; box-shadow: none; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(220, 255, 228, 1) 0 4%, rgba(90, 255, 140, 0.85) 12%, rgba(70, 255, 120, 0.45) 30%, rgba(70, 255, 120, 0.15) 50%, rgba(70, 255, 120, 0) 70%); } }
-html[data-theme="dark"] .lp-dot.on.scattered.bloom { opacity: 1; width: 110px; height: 110px; margin: -55px 0 0 -55px; box-shadow: none; mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(220, 255, 228, 1) 0 4%, rgba(90, 255, 140, 0.85) 12%, rgba(70, 255, 120, 0.45) 30%, rgba(70, 255, 120, 0.15) 50%, rgba(70, 255, 120, 0) 70%); }
+html[data-theme="dark"] .cards .card.uranium::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+  background: radial-gradient(ellipse at 50% 55%, rgba(10, 62, 26, 0.92), rgba(6, 44, 18, 0.9) 70%), rgba(6, 44, 18, 0.9); }
+html[data-theme="dark"] .cards .card.uranium:hover::before, html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible)::before { opacity: 1; }
+html[data-theme="dark"] .cards .card.uranium:hover, html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) { border-color: #5dff8a; box-shadow: 0 0 0 1px #5dff8a, 0 0 24px rgba(93, 255, 138, 0.5), inset 0 0 14px rgba(93, 255, 138, 0.35); }
+html[data-theme="dark"] .cards .card.uranium:hover .card-icon [fill="#e1f3fa"], html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) .card-icon [fill="#e1f3fa"] { fill: #0d3d1c; }
+html[data-theme="dark"] .cards .card.uranium:hover .card-icon [fill="#0f6b8c"], html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) .card-icon [fill="#0f6b8c"] { fill: #5dff8a; }
+html[data-theme="dark"] .cards .card.uranium:hover .card-icon [stroke="#0f6b8c"], html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) .card-icon [stroke="#0f6b8c"] { stroke: #5dff8a; }
+html[data-theme="dark"] .cards .card.uranium:hover .card-icon, html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) .card-icon { filter: drop-shadow(0 0 4px rgba(93, 255, 138, 0.8)); }
+@media print { .cards .card.uranium::before { display: none; } }
