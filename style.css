@@ -747,3 +747,8 @@ html[data-theme="dark"] .cards .card.uranium:hover .card-icon [fill="#0f6b8c"], 
 html[data-theme="dark"] .cards .card.uranium:hover .card-icon [stroke="#0f6b8c"], html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) .card-icon [stroke="#0f6b8c"] { stroke: #5dff8a; }
 html[data-theme="dark"] .cards .card.uranium:hover .card-icon, html[data-theme="dark"] .cards .card.uranium:has(a:focus-visible) .card-icon { filter: drop-shadow(0 0 4px rgba(93, 255, 138, 0.8)); }
 @media print { .cards .card.uranium::before { display: none; } }
+
+/* Light mode page background: a very pale Cherenkov tint instead of pure white (softer on the eyes) */
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) body { background: #eef6f8; } }
+html[data-theme="light"] body { background: #eef6f8; }
+@media print { html:not([data-theme="dark"]) body, html[data-theme] body { background: #ffffff; } }
