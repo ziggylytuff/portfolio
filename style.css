@@ -541,3 +541,15 @@ html[data-theme="dark"] .card-icon [fill="#e1f3fa"] { fill: #1b3440; }
 html[data-theme="dark"] .card-icon [stroke="#e1f3fa"] { stroke: #1b3440; }
 html[data-theme="dark"] .card-icon [fill="#0f6b8c"] { fill: #6cc9e8; }
 html[data-theme="dark"] .card-icon [stroke="#0f6b8c"] { stroke: #6cc9e8; }
+
+/* Flowcharts draw themselves step by step (flow-anim.js adds these classes only when motion is allowed) */
+svg.flow .fa-hide { opacity: 0; transform: scale(0.92); transform-box: fill-box; transform-origin: center; }
+svg.flow .fa-hide.fa-show { opacity: 1; transform: none; transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
+@media print { svg.flow .fa-hide { opacity: 1; transform: none; } }
+
+/* Light/dark button: on hover or keyboard focus the electron travels once around its orbit */
+html.js .theme-toggle::after { transform-origin: 3px calc(1.25rem + 2px); }
+@media (max-width: 61rem) { html.js .theme-toggle::after { transform-origin: 3px calc(1.125rem + 2px); } }
+@keyframes electron-orbit { to { transform: rotate(360deg); } }
+html.js .theme-toggle:hover::after, html.js .theme-toggle:focus-visible::after { animation: electron-orbit 1.1s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { html.js .theme-toggle::after { animation: none !important; } }
