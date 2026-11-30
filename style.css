@@ -708,17 +708,16 @@ html.js .theme-toggle.emit svg { animation: nucleus-flash 0.6s ease-out 1; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) :where(.cards) .card.card--photo a { color: var(--link); } }
 html[data-theme="dark"] :where(.cards) .card.card--photo a { color: var(--link); }
 
-/* 4. The banana icon peels open when the banana itself is clicked (the rest of the card still opens the project) */
+/* 4. The banana icon glows and emits beta particles when the banana itself is clicked (the rest of the card still opens the project) */
 .card .card-icon:has(.banana) { z-index: 2; pointer-events: none; }
 .card-icon .banana { pointer-events: visiblePainted; cursor: pointer; }
-.card-icon .banana .hit { pointer-events: none; }
-.card-icon .banana .flesh, .card-icon .banana .petal { opacity: 0; }
-.card-icon .banana .petal { transform-box: view-box; transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s ease; }
-.card-icon .banana .petal-l { transform-origin: 15.4px 23.6px; transform: rotate(70deg); }
-.card-icon .banana .petal-r { transform-origin: 21px 23.6px; transform: rotate(-70deg); }
-.card-icon .banana .closed-top, .card-icon .banana .flesh { transition: opacity 0.25s ease; }
-.card-icon .banana.peeled .closed-top { opacity: 0; }
-.card-icon .banana.peeled .flesh, .card-icon .banana.peeled .petal { opacity: 1; }
-.card-icon .banana.peeled .petal { transform: none; }
-@media (prefers-reduced-motion: reduce) { .card-icon .banana .petal, .card-icon .banana .closed-top, .card-icon .banana .flesh { transition: none; } }
-.card-icon .banana.peeled, .card-icon .banana.peeled * { pointer-events: none; cursor: auto; }   /* once peeled, clicks go through to the project link */
+.card-icon .banana.hot, .card-icon .banana.hot * { pointer-events: none; cursor: auto; }   /* once glowing, clicks go through to the project link */
+@keyframes banana-glow { 0%, 100% { filter: drop-shadow(0 0 1.5px #7dffa8) drop-shadow(0 0 4px rgba(61, 187, 136, 0.9)); } 50% { filter: drop-shadow(0 0 3px #b6ffcf) drop-shadow(0 0 9px rgba(61, 187, 136, 1)); } }
+.card-icon .banana.hot { filter: drop-shadow(0 0 1.5px #7dffa8) drop-shadow(0 0 4px rgba(61, 187, 136, 0.9)); animation: banana-glow 0.9s ease-in-out 5; }
+.card-icon .banana.hot.settled { animation: none; }
+.card-icon:has(.banana.hot) { overflow: visible; }
+/* Beta particles from the banana: same look as the ones from the theme button's nucleus */
+.card .beta-p { position: absolute; z-index: 3; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #00b6d1; box-shadow: 0 0 6px 2px rgba(0, 182, 209, 0.8); pointer-events: none; animation: beta-out 0.9s ease-out 1 forwards; }
+.card .beta-p::before { content: ""; position: absolute; right: 2px; top: 1.5px; width: 22px; height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, rgba(0, 182, 209, 0), rgba(0, 182, 209, 0.8)); transform-origin: right center; transform: rotate(var(--ba)); }
