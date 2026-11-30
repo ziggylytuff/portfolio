@@ -691,3 +691,18 @@ html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out
 :where(.cards) .card.card--photo a { color: #0a4a62; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) :where(.cards) .card.card--photo a { color: var(--link); } }
 html[data-theme="dark"] :where(.cards) .card.card--photo a { color: var(--link); }
+
+/* 4. The banana icon peels open when the banana itself is clicked (the rest of the card still opens the project) */
+.card .card-icon:has(.banana) { z-index: 2; pointer-events: none; }
+.card-icon .banana { pointer-events: visiblePainted; cursor: pointer; }
+.card-icon .banana .hit { pointer-events: none; }
+.card-icon .banana .flesh, .card-icon .banana .petal { opacity: 0; }
+.card-icon .banana .petal { transform-box: view-box; transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s ease; }
+.card-icon .banana .petal-l { transform-origin: 15.4px 23.6px; transform: rotate(70deg); }
+.card-icon .banana .petal-r { transform-origin: 21px 23.6px; transform: rotate(-70deg); }
+.card-icon .banana .closed-top, .card-icon .banana .flesh { transition: opacity 0.25s ease; }
+.card-icon .banana.peeled .closed-top { opacity: 0; }
+.card-icon .banana.peeled .flesh, .card-icon .banana.peeled .petal { opacity: 1; }
+.card-icon .banana.peeled .petal { transform: none; }
+@media (prefers-reduced-motion: reduce) { .card-icon .banana .petal, .card-icon .banana .closed-top, .card-icon .banana .flesh { transition: none; } }
+.card-icon .banana.peeled, .card-icon .banana.peeled * { pointer-events: none; cursor: auto; }   /* once peeled, clicks go through to the project link */

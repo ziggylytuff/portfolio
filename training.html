@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=51f9f049">
+  <link rel="stylesheet" href="style.css?v=212538ea">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -138,6 +138,10 @@
         var ex = cx + rad * Math.sin(ang), ey = cy - rad * Math.cos(ang);
         return Math.hypot(e.clientX - ex, e.clientY - ey) <= 9;
       }
+      // Easter egg: the first click on the banana itself (low-dose card) peels it; after that, clicks open the project as usual
+      Array.prototype.forEach.call(document.querySelectorAll(".card-icon .banana"), function (b) {
+        b.addEventListener("click", function (e) { if (b.classList.contains("peeled")) return; e.preventDefault(); e.stopPropagation(); b.classList.add("peeled"); });
+      });
       themeBtn.addEventListener("click", function (e) {
         if (onElectron(e)) {
           themeBtn.classList.remove("decay"); void themeBtn.offsetWidth; themeBtn.classList.add("decay");
