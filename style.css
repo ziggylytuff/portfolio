@@ -738,10 +738,10 @@ html[data-theme="dark"] :where(.cards) .card.card--photo a { color: var(--link);
    On the license card the scattered light fluoresces green instead, like uranium glass under UV */
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) .cards .card::before, html:not([data-theme="light"]) .contact-form::before, html:not([data-theme="light"]) .site-header::after { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.09), rgba(0, 182, 209, 0.035) 70px, rgba(0, 182, 209, 0) 170px); }
-  html:not([data-theme="light"]) .cards .card.uranium::before { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(70, 255, 120, 0.09), rgba(70, 255, 120, 0.035) 70px, rgba(70, 255, 120, 0) 170px); }
+  html:not([data-theme="light"]) .cards .card.uranium::before { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(70, 255, 120, 0.09), rgba(70, 255, 120, 0.07) 90px, rgba(70, 255, 120, 0.035) 170px, rgba(70, 255, 120, 0) 280px); }
 }
 html[data-theme="dark"] .cards .card::before, html[data-theme="dark"] .contact-form::before, html[data-theme="dark"] .site-header::after { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0, 182, 209, 0.09), rgba(0, 182, 209, 0.035) 70px, rgba(0, 182, 209, 0) 170px); }
-html[data-theme="dark"] .cards .card.uranium::before { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(70, 255, 120, 0.09), rgba(70, 255, 120, 0.035) 70px, rgba(70, 255, 120, 0) 170px); }
+html[data-theme="dark"] .cards .card.uranium::before { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(70, 255, 120, 0.09), rgba(70, 255, 120, 0.07) 90px, rgba(70, 255, 120, 0.035) 170px, rgba(70, 255, 120, 0) 280px); }
 /* Uranium glass: over the license card in dark mode, the pointer becomes a green fluorescent bloom that follows the mouse */
 .lp-dot { transition: opacity 0.15s, width 0.2s, height 0.2s, margin 0.2s; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .lp-dot.on.scattered.bloom { opacity: 1; width: 110px; height: 110px; margin: -55px 0 0 -55px; box-shadow: none; mix-blend-mode: screen;
