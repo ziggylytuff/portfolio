@@ -656,8 +656,24 @@ html[data-theme="dark"] :where(.cards) .card.card--photo { background: linear-gr
 
 /* ---------- Easter eggs ---------- */
 /* 1. Clicking the electron on the theme button: it flies off, then returns */
-@keyframes electron-escape { 0% { transform: none; opacity: 1; } 45% { transform: translate(26px, -30px) scale(0.4); opacity: 0; } 70% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
-html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out 1; }
+/* The electron escapes up and to the right; then a passing electron swoops in from the left and is captured into the orbit */
+@keyframes electron-escape {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
+  30%  { transform: translate(34px, -34px) rotate(0deg) scale(0.5); opacity: 0; }
+  38%  { transform: translate(-90px, 26px) rotate(-200deg) scale(0.8); opacity: 0; animation-timing-function: ease-out; }
+  44%  { transform: translate(-78px, 22px) rotate(-200deg) scale(0.9); opacity: 1; animation-timing-function: ease-in-out; }
+  78%  { transform: translate(0, 0) rotate(-110deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+html.js .theme-toggle.decay::after { animation: electron-escape 2.4s linear 1; }
+/* Beta particle: shoots out of the nucleus and fades; the nucleus flashes briefly */
+html.js .theme-toggle .beta { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #00b6d1; box-shadow: 0 0 6px 2px rgba(0, 182, 209, 0.8); pointer-events: none; animation: beta-out 0.9s ease-out 1 forwards; }
+html.js .theme-toggle .beta::before { content: ""; position: absolute; right: 2px; top: 1.5px; width: 26px; height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, rgba(0, 182, 209, 0), rgba(0, 182, 209, 0.8)); transform-origin: right center; transform: rotate(var(--ba)); }
+@keyframes beta-out { 0% { transform: translate(0, 0); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--bx), var(--by)); opacity: 0; } }
+@keyframes nucleus-flash { 0% { filter: none; } 30% { filter: drop-shadow(0 0 5px #00b6d1) brightness(1.4); } 100% { filter: none; } }
+html.js .theme-toggle.emit svg { animation: nucleus-flash 0.6s ease-out 1; }
 /* 2. The 404 page: a nucleus that decays once */
 .decay-head { display: flex; align-items: center; gap: 1rem; }
 .decay-head h1 { margin: 0; }
@@ -682,7 +698,7 @@ html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out
 @media (forced-colors: active) { .footer-tagline { color: CanvasText; } }
 @media print { .footer-tagline { color: inherit; text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) {
-  html.js .theme-toggle.decay::after { animation: none; }
+  html.js .theme-toggle.decay::after, html.js .theme-toggle.emit svg { animation: none; }
   .decay-atom .p, .decay-atom .nucleus { animation: none; }
   .footer-tagline { transition: none; }
 }

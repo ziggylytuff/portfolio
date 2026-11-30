@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=212538ea">
+  <link rel="stylesheet" href="style.css?v=b7081b9d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -123,15 +123,41 @@
         var ex = cx + rad * Math.sin(ang), ey = cy - rad * Math.cos(ang);
         return Math.hypot(e.clientX - ex, e.clientY - ey) <= 9;
       }
+      var nucClicks = [];
+      function onNucleus(e) {
+        if (!e.detail) return false;
+        var r = themeBtn.getBoundingClientRect();
+        return Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) <= 11;
+      }
+      function emitBeta() {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var a = Math.random() * Math.PI * 2, d = 70;
+        var p = document.createElement("span");
+        p.className = "beta"; p.setAttribute("aria-hidden", "true");
+        p.style.setProperty("--bx", Math.round(Math.cos(a) * d) + "px");
+        p.style.setProperty("--by", Math.round(Math.sin(a) * d) + "px");
+        p.style.setProperty("--ba", Math.round(a * 180 / Math.PI) + "deg");
+        themeBtn.appendChild(p);
+        themeBtn.classList.add("emit");
+        setTimeout(function () { p.remove(); themeBtn.classList.remove("emit"); }, 1000);
+      }
       // Easter egg: the first click on the banana itself (low-dose card) peels it; after that, clicks open the project as usual
       Array.prototype.forEach.call(document.querySelectorAll(".card-icon .banana"), function (b) {
         b.addEventListener("click", function (e) { if (b.classList.contains("peeled")) return; e.preventDefault(); e.stopPropagation(); b.classList.add("peeled"); });
       });
       themeBtn.addEventListener("click", function (e) {
         if (onElectron(e)) {
+          // the electron escapes, and a passing electron is captured into the orbit
           themeBtn.classList.remove("decay"); void themeBtn.offsetWidth; themeBtn.classList.add("decay");
-          setTimeout(function () { themeBtn.classList.remove("decay"); }, 1800);
+          setTimeout(function () { themeBtn.classList.remove("decay"); }, 2600);
           return;
+        }
+        // Easter egg: ten quick clicks on the nucleus emit a beta particle (the theme still switches as normal)
+        if (onNucleus(e)) {
+          var now = Date.now();
+          nucClicks = nucClicks.filter(function (t) { return now - t < 6000; });
+          nucClicks.push(now);
+          if (nucClicks.length >= 10) { nucClicks = []; emitBeta(); }
         }
         var next = isDark() ? "light" : "dark";
         root.setAttribute("data-theme", next);
