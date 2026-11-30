@@ -134,7 +134,7 @@ p { margin: 0 0 1rem; }
   border-left: 3px solid var(--green);
   padding: 0.25rem 0 0.25rem 1rem;
 }
-.stats .num { display: block; font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.stats .num { display: block; font-size: 2.1rem; font-weight: 700; color: var(--green); line-height: 1.1; }   /* sea green: key facts */
 .stats .label { display: block; font-size: 1rem; color: var(--ink); margin-top: 0.3rem; }
 
 /* Cards */
@@ -637,3 +637,4 @@ html[data-theme="dark"] .contact-form { background: linear-gradient(135deg, rgba
 @media (max-height: 30rem) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
   html.js .site-menu, html.js.menu-open .site-menu { transition: none; transform: none; }
 }
+
