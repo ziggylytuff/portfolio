@@ -647,7 +647,7 @@ html[data-theme="dark"] .contact-form { background: linear-gradient(135deg, rgba
 html[data-theme="dark"] .card:has(a):hover:not(:has(a:focus-visible)) { border-color: rgba(58, 183, 224, 0.5); box-shadow: 0 0 18px 2px rgba(58, 183, 224, 0.28), 0 10px 24px rgba(0, 0, 0, 0.5); }
 
 /* Card photos: a blurred lab photo behind each work card, under a tinted glass layer that keeps text readable */
-:where(.cards) .card.card--photo { background: linear-gradient(145deg, rgba(232, 248, 251, 0.93), rgba(242, 251, 253, 0.90)), var(--card-img) center / cover no-repeat; }
+:where(.cards) .card.card--photo { background: linear-gradient(180deg, rgba(236, 249, 252, 0.88) 0%, rgba(236, 249, 252, 0.84) 55%, rgba(236, 249, 252, 0.40) 100%), var(--card-img) center / cover no-repeat; }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) :where(.cards) .card.card--photo { background: linear-gradient(145deg, rgba(10, 26, 31, 0.84), rgba(14, 18, 22, 0.80)), var(--card-img) center / cover no-repeat; }
 }
@@ -678,8 +678,15 @@ html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out
 .decay-atom .p3 { animation: emit-3 1.4s ease-out 1.4s 1 both; }
 .decay-atom .nucleus { transform-box: fill-box; transform-origin: center; animation: shrink 2.4s ease-out 0.4s 1 both; }
 /* 3. Footer tagline glows Cherenkov blue on hover */
-.footer-tagline { transition: text-shadow 0.4s ease, color 0.4s ease; }
-.footer-tagline:hover { color: var(--navy); text-shadow: 0 0 6px rgba(0, 182, 209, 0.9), 0 0 16px rgba(0, 182, 209, 0.6); }
+/* The tagline is invisible until revealed, like the hazards it describes. Screen readers always read it. */
+.footer-tagline { color: transparent; transition: text-shadow 0.4s ease, color 0.4s ease; }
+.footer-tagline::selection { color: var(--ink); }
+.footer-tagline:hover, .site-footer:focus-within .footer-tagline { color: var(--navy); text-shadow: 0 0 6px rgba(0, 182, 209, 0.9), 0 0 16px rgba(0, 182, 209, 0.6); }
+/* Always visible where hovering is not possible or not wanted: touch screens, high-contrast settings, Windows contrast themes, print */
+@media (hover: none) { .footer-tagline { color: inherit; } }
+@media (prefers-contrast: more) { .footer-tagline { color: inherit; } }
+@media (forced-colors: active) { .footer-tagline { color: CanvasText; } }
+@media print { .footer-tagline { color: inherit; text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) {
   html.js .theme-toggle.decay::after { animation: none; }
   .egg-toast { transition: none; }
@@ -687,3 +694,7 @@ html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out
   .footer-tagline { transition: none; }
 }
 @media print { .egg-toast, .decay-atom { display: none; } }
+/* Light mode: slightly deeper link blue on photo cards, so the photo can show through more */
+:where(.cards) .card.card--photo a { color: #0a4a62; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) :where(.cards) .card.card--photo a { color: var(--link); } }
+html[data-theme="dark"] :where(.cards) .card.card--photo a { color: var(--link); }
