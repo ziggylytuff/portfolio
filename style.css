@@ -404,10 +404,10 @@ html[data-theme="dark"] .badge { background: #ffffff; border-radius: 6px; paddin
 html.js .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 2.5rem; height: 2.5rem; padding: 0;
-  border: 2px solid #9aa4b0; border-radius: 50%;
+  border: 2px solid var(--amber); border-radius: 50%;
   background: transparent; color: #ffffff; cursor: pointer;
 }
-html.js .theme-toggle:hover { border-color: var(--amber); color: var(--amber); }
+html.js .theme-toggle:hover { border-color: #6cc9e8; color: #6cc9e8; }
 html.js .theme-toggle:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .site-name { order: 1; }
 .site-nav { order: 2; margin-left: auto; }
@@ -433,7 +433,7 @@ html.js .theme-toggle:focus-visible { outline: 3px solid var(--amber); outline-o
 .site-nav ul { column-gap: 1rem; }
 @media (max-width: 69.5rem) { .site-nav ul { column-gap: 0.9rem; } }
 @media (max-width: 24rem) { .site-nav ul { column-gap: 0.7rem; } }
-html.js .theme-toggle[aria-pressed="true"] { border-color: var(--amber); }
+
 
 /* Outside-resource button: gold, so it reads as different from the portfolio's own documents */
 .download.external { background: var(--amber); color: #1d2228; border: 2px solid var(--amber); }
@@ -491,9 +491,9 @@ html.js .theme-toggle { position: relative; }
 html.js .theme-toggle::after {
   content: ""; position: absolute; top: -4px; left: 50%;
   width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
-  background: #9aa4b0; box-shadow: 0 0 0 2px var(--navy-bg, #1d2228);
+  background: var(--amber); box-shadow: 0 0 0 2px var(--navy-bg, #1d2228);
 }
-html.js .theme-toggle:hover::after, html.js .theme-toggle[aria-pressed="true"]::after { background: var(--amber); }
+html.js .theme-toggle:hover::after { background: #6cc9e8; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .theme-toggle::after { box-shadow: 0 0 0 2px #0b0d10; } }
 html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0b0d10; }
 /* Icon cards: equal height within each list (all sizes) */
