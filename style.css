@@ -490,11 +490,9 @@ html.js .theme-toggle { position: relative; }
 html.js .theme-toggle::after {
   content: ""; position: absolute; top: -4px; left: 50%;
   width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
-  background: var(--amber); box-shadow: 0 0 0 2px var(--navy-bg, #1d2228);
+  background: var(--amber);
 }
 html.js .theme-toggle:hover::after { background: #6cc9e8; }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .theme-toggle::after { box-shadow: 0 0 0 2px #0b0d10; } }
-html[data-theme="dark"] .theme-toggle::after { box-shadow: 0 0 0 2px #0b0d10; }
 /* Icon cards: equal height within each list (all sizes) */
 .cards:has(.card-icon) { grid-auto-rows: 1fr; }
 /* ...and the same minimum height on the Home, Professional and Graduate pages */
