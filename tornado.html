@@ -148,6 +148,19 @@
         var ex = cx + rad * Math.sin(ang), ey = cy - rad * Math.cos(ang);
         return Math.hypot(e.clientX - ex, e.clientY - ey) <= 9;
       }
+      // Easter egg: a note for anyone who opens the browser's developer console
+      if (!window.__ijHello && window.console) {
+        window.__ijHello = true;
+        console.log([
+          "          .-.",
+          "         (   )",
+          "    .-.   '-'   .-.",
+          "   (   )   o   (   )",
+          "    '-'         '-'"
+        ].join("\n"));
+        console.log("%cYou found the source.", "color:#00b6d1;font-weight:700;font-size:14px");
+        console.log("Safety culture starts with curiosity. Say hi: https://ziggylytuff.github.io/portfolio/#contact");
+      }
       var nucClicks = [];
       function onNucleus(e) {
         if (!e.detail) return false;
