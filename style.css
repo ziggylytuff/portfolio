@@ -653,3 +653,37 @@ html[data-theme="dark"] .card:has(a):hover:not(:has(a:focus-visible)) { border-c
 }
 html[data-theme="dark"] :where(.cards) .card.card--photo { background: linear-gradient(145deg, rgba(10, 26, 31, 0.84), rgba(14, 18, 22, 0.80)), var(--card-img) center / cover no-repeat; }
 @media print { :where(.cards) .card.card--photo { background: #fff; } }
+
+/* ---------- Easter eggs ---------- */
+/* 1. Ten quick clicks on the theme button: the electron flies off, then returns */
+@keyframes electron-escape { 0% { transform: none; opacity: 1; } 45% { transform: translate(26px, -30px) scale(0.4); opacity: 0; } 70% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+html.js .theme-toggle.decay::after { animation: electron-escape 1.6s ease-in-out 1; }
+.egg-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; z-index: 200;
+  padding: 0.7rem 1.1rem; border-radius: 10px; font-weight: 600; color: #ffffff;
+  background: linear-gradient(180deg, rgba(0, 182, 209, 0.20), rgba(0, 182, 209, 0.08)), rgba(11, 13, 16, 0.88);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(0, 182, 209, 0.4); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.3s ease, transform 0.3s ease; }
+.egg-toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* 2. The 404 page: a nucleus that decays once */
+.decay-head { display: flex; align-items: center; gap: 1rem; }
+.decay-head h1 { margin: 0; }
+.decay-atom { width: 64px; height: 64px; flex: none; color: var(--navy); overflow: visible; }
+@keyframes emit-1 { 0% { transform: none; opacity: 1; } 100% { transform: translate(34px, -26px); opacity: 0; } }
+@keyframes emit-2 { 0% { transform: none; opacity: 1; } 100% { transform: translate(-36px, -14px); opacity: 0; } }
+@keyframes emit-3 { 0% { transform: none; opacity: 1; } 100% { transform: translate(8px, 38px); opacity: 0; } }
+@keyframes shrink { 0% { transform: scale(1); } 100% { transform: scale(0.7); } }
+.decay-atom .p { opacity: 0; }
+.decay-atom .p1 { animation: emit-1 1.4s ease-out 0.4s 1 both; }
+.decay-atom .p2 { animation: emit-2 1.4s ease-out 0.9s 1 both; }
+.decay-atom .p3 { animation: emit-3 1.4s ease-out 1.4s 1 both; }
+.decay-atom .nucleus { transform-box: fill-box; transform-origin: center; animation: shrink 2.4s ease-out 0.4s 1 both; }
+/* 3. Footer tagline glows Cherenkov blue on hover */
+.footer-tagline { transition: text-shadow 0.4s ease, color 0.4s ease; }
+.footer-tagline:hover { color: var(--navy); text-shadow: 0 0 6px rgba(0, 182, 209, 0.9), 0 0 16px rgba(0, 182, 209, 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  html.js .theme-toggle.decay::after { animation: none; }
+  .egg-toast { transition: none; }
+  .decay-atom .p, .decay-atom .nucleus { animation: none; }
+  .footer-tagline { transition: none; }
+}
+@media print { .egg-toast, .decay-atom { display: none; } }

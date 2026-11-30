@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Ignacio Jimenez, Radiation Safety Officer, University of Nebraska–Lincoln. Making invisible hazards visible and understood.">
   <meta name="twitter:card" content="summary_large_image">
   <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
-  <link rel="stylesheet" href="style.css?v=1b98634f">
+  <link rel="stylesheet" href="style.css?v=b8726a04">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,7 +126,22 @@
         root.setAttribute("data-theme", next);
         try { localStorage.setItem("theme", next); } catch (e) {}
         syncTheme();
+        // Easter egg: ten quick clicks and the electron "decays"
+        var now = Date.now();
+        clicks = clicks.filter(function (t) { return now - t < 6000; });
+        clicks.push(now);
+        if (clicks.length >= 10) {
+          clicks = [];
+          themeBtn.classList.remove("decay"); void themeBtn.offsetWidth; themeBtn.classList.add("decay");
+          setTimeout(function () { themeBtn.classList.remove("decay"); }, 1800);
+          var toast = document.getElementById("egg-toast");
+          if (!toast) { toast = document.createElement("div"); toast.id = "egg-toast"; toast.className = "egg-toast"; toast.setAttribute("role", "status"); document.body.appendChild(toast); }
+          toast.textContent = "Half-life reached. Electron restored.";
+          toast.classList.add("show");
+          clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove("show"); toast.textContent = ""; }, 3500);
+        }
       });
+      var clicks = [];
       if (mq && mq.addEventListener) mq.addEventListener("change", syncTheme);
       syncTheme();
       pad();
@@ -135,7 +150,7 @@
   </script>
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>&copy; 2026 Ignacio Jimenez. Making invisible hazards visible and understood.</p>
+      <p>&copy; 2026 Ignacio Jimenez. <span class="footer-tagline">Making invisible hazards visible and understood.</span></p>
       <p>Project details are shared in general terms; names, locations and security details are left out on purpose.</p>
       <p><a href="accessibility.html">Accessibility</a> · Last updated <time datetime="2026-11-29">November 29, 2026</time></p>
     </div>
