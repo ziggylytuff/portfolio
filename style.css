@@ -757,3 +757,11 @@ html[data-theme="light"] body { background: #eef6f8; }
 @media print { html:not([data-theme="dark"]) body, html[data-theme] body { background: #ffffff; } }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .note { border-left-color: #6b7580; } }
 html[data-theme="dark"] .note { border-left-color: #6b7580; }
+
+/* Icon backgrounds: a faint cyan tint that takes on each card's own colors in both modes */
+.cards .card .card-icon > circle { fill: rgba(0, 182, 209, 0.12); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .cards .card .card-icon > circle { fill: rgba(0, 182, 209, 0.12); } }
+html[data-theme="dark"] .cards .card .card-icon > circle { fill: rgba(0, 182, 209, 0.12); }
+/* The bananas are see-through to match, and stay clickable for the easter egg */
+.card-icon .banana path[fill] { fill: transparent; }
+.card-icon .banana { pointer-events: all; }
