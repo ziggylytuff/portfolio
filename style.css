@@ -809,3 +809,9 @@ html[data-theme="light"] .card .beta-p::before { background: linear-gradient(90d
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon:has(.banana.hot.settled) > circle { animation: none; box-shadow: 0 0 10px 2px rgba(57, 226, 125, 0.45); } }
 html[data-theme="light"] .card-icon:has(.banana.hot.settled) > circle { animation: none; box-shadow: 0 0 10px 2px rgba(57, 226, 125, 0.45); }
 @media (prefers-reduced-motion: reduce) { .card-icon:has(.banana.hot) > circle { animation: none !important; } }
+
+/* Laser icon: the beam draws in from the right first, then the burst flares out from where it hits */
+.card:has(a[href="laser.html"]):hover .card-icon [pathLength][d="M37 24 H26"], .card:has(a[href="laser.html"]:focus-visible) .card-icon [pathLength][d="M37 24 H26"] { animation-duration: 0.4s; animation-timing-function: ease-in; }
+.card:has(a[href="laser.html"]):hover .card-icon :is(line, circle)[pathLength], .card:has(a[href="laser.html"]:focus-visible) .card-icon :is(line, circle)[pathLength] { animation-duration: 0.5s; animation-delay: 0.35s; animation-timing-function: ease-out; }
+@keyframes dot-in { from { opacity: 0; } to { opacity: 1; } }
+.card:has(a[href="laser.html"]):hover .card-icon circle[pathLength][cx="17"], .card:has(a[href="laser.html"]:focus-visible) .card-icon circle[pathLength][cx="17"] { animation: icon-etch 0.5s ease-out 0.35s 1 both, dot-in 0.15s linear 0.35s 1 both; }
