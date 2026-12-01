@@ -779,3 +779,13 @@ html[data-theme="light"] .card:hover .card-icon .tip, html[data-theme="light"] .
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card:hover .card-icon > g, html:not([data-theme="dark"]) .card:has(a:focus-visible) .card-icon > g { animation: none; } }
 html[data-theme="light"] .card:hover .card-icon > g, html[data-theme="light"] .card:has(a:focus-visible) .card-icon > g { animation: none; }
 @media (prefers-reduced-motion: reduce) { .card-icon .tip { display: none !important; } }
+
+/* Light mode: card icons and their etch effect in deep green (dark mode stays blue) */
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon > circle { fill: rgba(31, 122, 82, 0.12); } }
+html[data-theme="light"] .cards .card .card-icon > circle { fill: rgba(31, 122, 82, 0.12); }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon [stroke="#0f6b8c"] { stroke: #1f7a52; } }
+html[data-theme="light"] .card-icon [stroke="#0f6b8c"] { stroke: #1f7a52; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon [fill="#0f6b8c"] { fill: #1f7a52; } }
+html[data-theme="light"] .card-icon [fill="#0f6b8c"] { fill: #1f7a52; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon .tip { stroke: #39e27d !important; filter: drop-shadow(0 0 1.5px #39e27d); } }
+html[data-theme="light"] .cards .card .card-icon .tip { stroke: #39e27d !important; filter: drop-shadow(0 0 1.5px #39e27d); }
