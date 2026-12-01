@@ -494,8 +494,8 @@ section.accent > h2::after { content: ""; flex: 1; height: 1px; background: var(
 .hero { border-bottom: 0; }
 /* Icon in the card's top-right corner */
 .card { position: relative; }
-.card .card-icon { position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; }
-.card:has(.card-icon) .tag, .card:has(.card-icon) h2, .card:has(.card-icon) h3 { padding-right: 3.75rem; }
+.card :is(h2, h3) { clear: none; }
+.card .card-icon { float: right; position: relative; width: 60px; height: 60px; margin: -0.25rem -0.25rem 0.4rem 0.75rem; }   /* text wraps around the icon */
 
 /* Theme button drawn as an atom: the button's ring is the orbit, a small dot on it is the electron,
    and the half-filled circle inside is the nucleus (light/dark) */
@@ -631,10 +631,6 @@ html[data-theme="dark"] .contact-form { background: linear-gradient(135deg, rgba
 
 /* Card icons sit directly on the card; on hover or keyboard focus a cyan ring ripples out twice */
 .card-icon { border-radius: 50%; }
-@keyframes icon-pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 182, 209, 0.55); } 100% { box-shadow: 0 0 0 14px rgba(0, 182, 209, 0); } }
-.card:has(a:focus-visible) .card-icon { animation: icon-pulse 0.9s ease-out 2; }
-.card:hover .card-icon { animation: icon-pulse 1.2s ease-out infinite; }   /* keeps rippling while the mouse is over the card */
-@media (prefers-reduced-motion: reduce) { .card .card-icon { animation: none !important; } }
 
 @media (max-height: 30rem) and (orientation: landscape) and (prefers-reduced-motion: reduce) {
   html.js .site-menu, html.js.menu-open .site-menu { transition: none; transform: none; }
@@ -765,3 +761,10 @@ html[data-theme="dark"] .cards .card .card-icon > circle { fill: rgba(0, 182, 20
 /* The bananas are see-through to match, and stay clickable for the easter egg */
 .card-icon .banana path[fill] { fill: transparent; }
 .card-icon .banana { pointer-events: all; }
+
+/* Laser etch: on hover or keyboard focus the icon is traced out by a glowing beam, then cools to its normal color */
+@keyframes icon-etch { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes etch-glow { 0%, 70% { filter: drop-shadow(0 0 1.5px #ffffff) drop-shadow(0 0 4px #00b6d1) drop-shadow(0 0 8px rgba(0, 182, 209, 0.7)); } 100% { filter: none; } }
+.card:hover .card-icon [pathLength], .card:has(a:focus-visible) .card-icon [pathLength] { stroke-dasharray: 100; animation: icon-etch 0.9s cubic-bezier(0.45, 0.05, 0.4, 1) 1 both; }
+.card:hover .card-icon > g, .card:has(a:focus-visible) .card-icon > g { animation: etch-glow 1.3s ease-out 1 both; }
+@media (prefers-reduced-motion: reduce) { .card .card-icon [pathLength], .card .card-icon > g { animation: none !important; stroke-dasharray: none; } }
