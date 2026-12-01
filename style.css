@@ -789,3 +789,23 @@ html[data-theme="light"] .card-icon [stroke="#0f6b8c"] { stroke: #1f7a52; }
 html[data-theme="light"] .card-icon [fill="#0f6b8c"] { fill: #1f7a52; }
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon .tip { stroke: #39e27d !important; filter: drop-shadow(0 0 1.5px #39e27d); } }
 html[data-theme="light"] .cards .card .card-icon .tip { stroke: #39e27d !important; filter: drop-shadow(0 0 1.5px #39e27d); }
+
+/* Light mode: the icon etch is a plain ink trace (no cutting-point glow).
+   The radioactive banana uses darker greens and a pulsing green halo so it shows on light backgrounds. */
+@keyframes banana-halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(57, 226, 125, 0); } 50% { box-shadow: 0 0 14px 4px rgba(57, 226, 125, 0.65); } }
+@keyframes banana-glow-light { 0%, 100% { filter: drop-shadow(0 0 2px #39e27d) drop-shadow(0 0 6px rgba(14, 143, 67, 0.55)); } 50% { filter: drop-shadow(0 0 3px #39e27d) drop-shadow(0 0 12px rgba(14, 143, 67, 0.8)); } }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon .tip { display: none !important; } }
+html[data-theme="light"] .cards .card .card-icon .tip { display: none !important; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon:has(.banana.hot) > circle { fill: rgba(57, 226, 125, 0.35) !important; animation: banana-halo 0.9s ease-in-out 5; } }
+html[data-theme="light"] .card-icon:has(.banana.hot) > circle { fill: rgba(57, 226, 125, 0.35) !important; animation: banana-halo 0.9s ease-in-out 5; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon .banana.hot [stroke], .card-icon .banana.hot path { stroke: #0e8f43 !important; } }
+html[data-theme="light"] .card-icon .banana.hot [stroke], .card-icon .banana.hot path { stroke: #0e8f43 !important; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon .banana.hot { filter: drop-shadow(0 0 2px #39e27d) drop-shadow(0 0 6px rgba(14, 143, 67, 0.55)); animation: banana-glow-light 0.9s ease-in-out 5; } }
+html[data-theme="light"] .card-icon .banana.hot { filter: drop-shadow(0 0 2px #39e27d) drop-shadow(0 0 6px rgba(14, 143, 67, 0.55)); animation: banana-glow-light 0.9s ease-in-out 5; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card .beta-p { background: #0e8f43; box-shadow: 0 0 4px 1px rgba(57, 226, 125, 0.9); } }
+html[data-theme="light"] .card .beta-p { background: #0e8f43; box-shadow: 0 0 4px 1px rgba(57, 226, 125, 0.9); }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card .beta-p::before { background: linear-gradient(90deg, rgba(14, 143, 67, 0), rgba(14, 143, 67, 0.85)); } }
+html[data-theme="light"] .card .beta-p::before { background: linear-gradient(90deg, rgba(14, 143, 67, 0), rgba(14, 143, 67, 0.85)); }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon:has(.banana.hot.settled) > circle { animation: none; box-shadow: 0 0 10px 2px rgba(57, 226, 125, 0.45); } }
+html[data-theme="light"] .card-icon:has(.banana.hot.settled) > circle { animation: none; box-shadow: 0 0 10px 2px rgba(57, 226, 125, 0.45); }
+@media (prefers-reduced-motion: reduce) { .card-icon:has(.banana.hot) > circle { animation: none !important; } }
