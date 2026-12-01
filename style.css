@@ -768,3 +768,14 @@ html[data-theme="dark"] .cards .card .card-icon > circle { fill: rgba(0, 182, 20
 .card:hover .card-icon [pathLength], .card:has(a:focus-visible) .card-icon [pathLength] { stroke-dasharray: 100; animation: icon-etch 0.9s cubic-bezier(0.45, 0.05, 0.4, 1) 1 both; }
 .card:hover .card-icon > g, .card:has(a:focus-visible) .card-icon > g { animation: etch-glow 1.3s ease-out 1 both; }
 @media (prefers-reduced-motion: reduce) { .card .card-icon [pathLength], .card .card-icon > g { animation: none !important; stroke-dasharray: none; } }
+
+/* Light mode: the glow is replaced by bright cutting points that lead each stroke, like a laser engraver */
+@keyframes tip-run { from { stroke-dashoffset: 2; opacity: 1; } 99% { opacity: 1; } to { stroke-dashoffset: -98; opacity: 0; } }
+.card-icon .tip { display: none; pointer-events: none; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon .tip { display: inline; opacity: 0; fill: none; stroke: #00b6d1 !important; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #00b6d1); } }
+html[data-theme="light"] .card-icon .tip { display: inline; opacity: 0; fill: none; stroke: #00b6d1 !important; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #00b6d1); }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card:hover .card-icon .tip, html:not([data-theme="dark"]) .card:has(a:focus-visible) .card-icon .tip { stroke-dasharray: 2 200 !important; animation: tip-run 0.9s cubic-bezier(0.45, 0.05, 0.4, 1) 1 both !important; } }
+html[data-theme="light"] .card:hover .card-icon .tip, html[data-theme="light"] .card:has(a:focus-visible) .card-icon .tip { stroke-dasharray: 2 200 !important; animation: tip-run 0.9s cubic-bezier(0.45, 0.05, 0.4, 1) 1 both !important; }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card:hover .card-icon > g, html:not([data-theme="dark"]) .card:has(a:focus-visible) .card-icon > g { animation: none; } }
+html[data-theme="light"] .card:hover .card-icon > g, html[data-theme="light"] .card:has(a:focus-visible) .card-icon > g { animation: none; }
+@media (prefers-reduced-motion: reduce) { .card-icon .tip { display: none !important; } }
