@@ -534,7 +534,7 @@ html.js .theme-toggle:hover::after { background: #6cc9e8; }
 }
 /* Stretch the card's main link over the whole card */
 .card :is(h2, h3) > a::after,
-.card:not(:has(:is(h2, h3) > a)) a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.card:not(:has(:is(h2, h3) > a)) p:not(.card-more) a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
 /* Any other link inside a card whose title is the link stays clickable on its own */
 .card:has(:is(h2, h3) > a) p a { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
@@ -829,3 +829,16 @@ html[data-theme="light"] .card-icon:has(.banana.hot.settled) > circle { animatio
 .card:has(a[href="laser.html"]):hover .card-icon :is(line, circle)[pathLength], .card:has(a[href="laser.html"]:focus-visible) .card-icon :is(line, circle)[pathLength] { animation-duration: 0.5s; animation-delay: 0.35s; animation-timing-function: ease-out; }
 @keyframes dot-in { from { opacity: 0; } to { opacity: 1; } }
 .card:has(a[href="laser.html"]):hover .card-icon circle[pathLength][cx="17"], .card:has(a[href="laser.html"]:focus-visible) .card-icon circle[pathLength][cx="17"] { animation: icon-etch 0.5s ease-out 0.35s 1 both, dot-in 0.15s linear 0.35s 1 both; }
+
+/* Samples cards: the PDF link covers the card; a second link goes to the project page */
+.card-more { margin-top: -0.25rem; font-size: 0.95rem; }
+.card-more a { position: relative; z-index: 1; }
+
+/* Smooth page changes: a short crossfade between pages in browsers that support it
+   (Chrome, Edge, Safari 18.2+); other browsers change pages as before */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
