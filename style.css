@@ -193,15 +193,29 @@ p { margin: 0 0 1rem; }
 .download:hover { background: #0b5872; color: var(--white); }
 
 .pager {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
   margin-top: 3rem;
-  padding-top: 1.25rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--line);
-  font-size: 1.05rem;
 }
+.pager a {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.pager a:hover, .pager a:focus-visible { border-color: currentColor; background: rgba(0, 182, 209, 0.08); }
+.pager .next { grid-column: 2; text-align: right; }
+.pager-label { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted); margin-bottom: 0.15rem; }
+@media (max-width: 36rem) { .pager { grid-template-columns: 1fr; } .pager .next { grid-column: 1; text-align: left; } }
+.eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.eyebrow a:hover, .eyebrow a:focus-visible { color: var(--navy); }
 
 /* Credential badges */
 .badge { float: right; width: 120px; height: auto; margin: 0 0 1rem 1.5rem; }
