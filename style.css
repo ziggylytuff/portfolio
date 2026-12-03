@@ -799,15 +799,8 @@ html[data-theme="dark"] .cards .card .card-icon > circle { fill: rgba(0, 182, 20
 @media (prefers-reduced-motion: reduce) { .card .card-icon [pathLength], .card .card-icon > g { animation: none !important; stroke-dasharray: none; } }
 
 /* Light mode: the glow is replaced by bright cutting points that lead each stroke, like a laser engraver */
-@keyframes tip-run { from { stroke-dashoffset: 2; opacity: 1; } 99% { opacity: 1; } to { stroke-dashoffset: -98; opacity: 0; } }
-.card-icon .tip { display: none; pointer-events: none; }
-@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon .tip { display: inline; opacity: 0; fill: none; stroke: #00b6d1 !important; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #00b6d1); } }
-html[data-theme="light"] .card-icon .tip { display: inline; opacity: 0; fill: none; stroke: #00b6d1 !important; stroke-width: 3.4; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #00b6d1); }
-@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card:hover .card-icon .tip, html:not([data-theme="dark"]) .card:has(a:focus-visible) .card-icon .tip { stroke-dasharray: 2 200 !important; animation: tip-run 0.9s cubic-bezier(0.45, 0.05, 0.4, 1) 1 both !important; } }
-html[data-theme="light"] .card:hover .card-icon .tip, html[data-theme="light"] .card:has(a:focus-visible) .card-icon .tip { stroke-dasharray: 2 200 !important; animation: tip-run 0.9s cubic-bezier(0.45, 0.05, 0.4, 1) 1 both !important; }
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card:hover .card-icon > g, html:not([data-theme="dark"]) .card:has(a:focus-visible) .card-icon > g { animation: none; } }
 html[data-theme="light"] .card:hover .card-icon > g, html[data-theme="light"] .card:has(a:focus-visible) .card-icon > g { animation: none; }
-@media (prefers-reduced-motion: reduce) { .card-icon .tip { display: none !important; } }
 
 /* Light mode: card icons and their etch effect in deep green (dark mode stays blue) */
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon > circle { fill: rgba(31, 122, 82, 0.12); } }
@@ -816,15 +809,11 @@ html[data-theme="light"] .cards .card .card-icon > circle { fill: rgba(31, 122, 
 html[data-theme="light"] .card-icon [stroke="#0f6b8c"] { stroke: #1f7a52; }
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon [fill="#0f6b8c"] { fill: #1f7a52; } }
 html[data-theme="light"] .card-icon [fill="#0f6b8c"] { fill: #1f7a52; }
-@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon .tip { stroke: #39e27d !important; filter: drop-shadow(0 0 1.5px #39e27d); } }
-html[data-theme="light"] .cards .card .card-icon .tip { stroke: #39e27d !important; filter: drop-shadow(0 0 1.5px #39e27d); }
 
 /* Light mode: the icon etch is a plain ink trace (no cutting-point glow).
    The radioactive banana uses darker greens and a pulsing green halo so it shows on light backgrounds. */
 @keyframes banana-halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(57, 226, 125, 0); } 50% { box-shadow: 0 0 14px 4px rgba(57, 226, 125, 0.65); } }
 @keyframes banana-glow-light { 0%, 100% { filter: drop-shadow(0 0 2px #39e27d) drop-shadow(0 0 6px rgba(14, 143, 67, 0.55)); } 50% { filter: drop-shadow(0 0 3px #39e27d) drop-shadow(0 0 12px rgba(14, 143, 67, 0.8)); } }
-@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .cards .card .card-icon .tip { display: none !important; } }
-html[data-theme="light"] .cards .card .card-icon .tip { display: none !important; }
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon:has(.banana.hot) > circle { fill: rgba(57, 226, 125, 0.35) !important; animation: banana-halo 0.9s ease-in-out 5; } }
 html[data-theme="light"] .card-icon:has(.banana.hot) > circle { fill: rgba(57, 226, 125, 0.35) !important; animation: banana-halo 0.9s ease-in-out 5; }
 @media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .card-icon .banana.hot [stroke], .card-icon .banana.hot path { stroke: #0e8f43 !important; } }
